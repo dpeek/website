@@ -1,0 +1,67 @@
+<svg width="218" height="320" viewBox="0 0 218 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Light bulb ribbon path</title>
+  <metadata id="ribbon-colors">
+[
+    {
+        "at": 0,
+        "color": "#9fd3ed",
+        "point": "Glass start"
+    },
+    {
+        "at": 0.248,
+        "color": "#c2e5f5",
+        "point": "Glass crown"
+    },
+    {
+        "at": 0.492,
+        "color": "#9fd3ed",
+        "point": "Glass end"
+    },
+    {
+        "at": 0.529,
+        "color": "#f18427",
+        "point": "Filament lead"
+    },
+    {
+        "at": 0.61,
+        "color": "#fff1a3",
+        "point": "Filament top"
+    },
+    {
+        "at": 0.674,
+        "color": "#fff1a3",
+        "point": "Filament top"
+    },
+    {
+        "at": 0.761,
+        "color": "#f18427",
+        "point": "Filament end"
+    },
+    {
+        "at": 0.789,
+        "color": "#8e959d",
+        "point": "Socket start"
+    },
+    {
+        "at": 0.9,
+        "color": "#afb4ba",
+        "point": "Socket middle"
+    },
+    {
+        "at": 1,
+        "color": "#8e959d",
+        "point": "Socket tip"
+    }
+]
+  </metadata>
+  <path id="ribbon-path" d="M29 216.518C59.5 179.018 7.5 168.518 7.5 107.518C7.5 57.5184 48.5102 6.39135 110.5 7.51843C165.5 8.51843 208.805 53.5324 210 104.518C211.5 168.518 164.457 181.018 159.5 209.518C157.53 220.848 133.724 225.518 125 214.018C117.143 203.661 113.3 179.818 120.5 171.018C129.5 160.018 149.226 146.126 146 141.018C140 131.518 77.5 129.518 72 138.518C66.5 147.518 88.2537 156.825 95 168.518C102.5 181.518 100.5 217.018 93 224.518C84.5 233.018 68 226.018 68 239.518C68 263.518 151.5 239.518 151.5 263.518C151.5 278.318 77.2424 259.018 76 279.518C74.7576 300.018 125 279.518 113.5 311.518" stroke-width="15" stroke-linecap="round" stroke="#9fd3ed"/>
+  <!-- Colour the static fallback too; #ribbon-path remains the full track. -->
+  <defs>
+    <linearGradient id="filament" gradientUnits="userSpaceOnUse" x1="0" y1="224" x2="0" y2="138">
+      <stop stop-color="#f18427"/>
+      <stop offset="1" stop-color="#fff1a3"/>
+    </linearGradient>
+  </defs>
+  <path d="M159.5 209.518C157.53 220.848 133.724 225.518 125 214.018C117.143 203.661 113.3 179.818 120.5 171.018C129.5 160.018 149.226 146.126 146 141.018C140 131.518 77.5 129.518 72 138.518C66.5 147.518 88.2537 156.825 95 168.518C102.5 181.518 100.5 217.018 93 224.518" stroke="url(#filament)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M93 224.518C84.5 233.018 68 226.018 68 239.518C68 263.518 151.5 239.518 151.5 263.518C151.5 278.318 77.2424 259.018 76 279.518C74.7576 300.018 125 279.518 113.5 311.518" stroke="#969da5" stroke-width="15" stroke-linecap="round"/>
+</svg>

@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "generate:loop": "node scripts/generate-loop.mjs",
+    "vendor": "node scripts/vendor-ogl.mjs",
+    "test": "node --test",
     "dev": "wrangler dev --ip 127.0.0.1 --port 8787 --live-reload",
     "check": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy"
@@ -13,5 +16,8 @@
   },
   "devDependencies": {
     "wrangler": "4.159.0"
+  },
+  "dependencies": {
+    "ogl": "1.0.11"
   }
 }

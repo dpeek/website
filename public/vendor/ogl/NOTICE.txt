@@ -1,0 +1,6 @@
+OGL 1.0.11
+Author: Nathan Gordon and contributors
+License: Unlicense
+Source: https://github.com/oframe/ogl
+
+Unmodified source modules copied by scripts/vendor-ogl.mjs.

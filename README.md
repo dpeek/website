@@ -1,8 +1,9 @@
 # dpeek.com
 
 A personal website made with HTML and CSS, hosted on Cloudflare Workers Static Assets.
-The browser has no JavaScript or runtime dependencies. Wrangler is the only direct
-development dependency; there is no build step or generated site to maintain.
+The document and layout stay plain HTML/CSS. An optional JavaScript module renders
+the scroll-driven ribbon using OGL, the only browser library. Wrangler is the only
+direct development dependency; the site still has no build step.
 
 ## Local development
 
@@ -27,8 +28,24 @@ or constitute a browser/accessibility test.
 
 - `public/index.html` — semantic home page; starter copy adapted from the existing site.
 - `public/styles.css` — base typography, colors, layout, and responsive rules.
-- `public/assets/monogram.png` — supplied DP monogram, used unchanged in the header and favicon.
+- `public/deck.js` — vertical card navigation, active section links, and measured header/footer clearance.
+- `public/deck-position.js` — shared snap-position measurement and continuous scene progress.
+- `public/assets/monogram.png` — supplied DP monogram, used unchanged as the favicon.
 - `public/assets/paper-grain.svg` — repeating procedural grain shared by the paper surface and background.
+- `public/assets/dp-source.svg` — the supplied original SVG, preserved as the geometry reference.
+- `public/assets/monogram-rest.svg` — portable SVG fallback using those curves and simpler gradients.
+- `public/assets/ribbon-logo-path.svg` — editable DP SVG centerline.
+- `public/assets/ribbon-bulb-path.svg` — retained bulb experiment; not used by the active cards.
+- `public/assets/ribbon-loop-path.svg` — retained generated-frame experiment.
+- `scripts/generate-loop.mjs` — frame dimensions, rotation, scale, width and depth controls.
+- `public/ribbon/depth.js` — authored SVG depth stops and smooth interpolation.
+- `public/ribbon/paths.js` — cached SVG sampling and responsive path interpolation.
+- `public/ribbon/geometry.js` — depth profile, ribbon cross-section, and travel along the track.
+- `public/ribbon/document-route.js` — document anchors, pose fitting, and tangent connectors.
+- `public/ribbon/swoosh.js` — shared spiral around the paper, positioned from each heading.
+- `public/ribbon/route-debug.js` — projected SVG guides and anchor markers.
+- `public/ribbon/ribbon.js` — optional OGL renderer, shaders, and scroll integration.
+- `public/vendor/ogl/` — the pinned OGL source modules required by the renderer.
 - `public/404.html` — real not-found page, rather than a client-side router fallback.
 - `wrangler.jsonc` — static directory and Cloudflare configuration.
 
@@ -36,7 +53,19 @@ The content shell is centered and capped at `64rem`. Paragraphs use a shorter
 `62ch` reading measure. Content gutters scale smoothly from `1.25rem` to `3rem`,
 and the outer paper margin from `0.5rem` to `2.5rem`, using viewport-based
 `clamp()` values. Header padding, heading sizes, and section spacing are fluid
-too. A `40rem` breakpoint increases body type and splits the project list.
+too. A `48rem` breakpoint puts the copy and ribbon anchor side by side.
+
+Five vertical cards provide placeholder content for Introduction, About, Work,
+Field notes, and Elsewhere. The document uses native `scroll-snap-type: y mandatory`;
+there is no nested carousel, wheel interception, or swipe library. Each card fits
+the viewport with equal space reserved for the measured header and footer. Long
+copy scrolls within its card and becomes keyboard-focusable when it overflows.
+The last card's snap position reveals the footer without a separate final scroll.
+Header section links scroll to measured snap positions. Up/Down and
+Home/End navigate cards when the main region itself has keyboard focus. Native
+links and scrolling still work without JavaScript. A normal-flow end marker
+provides a final snap target for the footer reveal; the sticky footer itself
+keeps its existing position beneath the paper.
 
 The page sits on a warm paper surface above a slightly darker background. Its
 grain comes from a small, tiled SVG turbulence filter, with no raster texture or
@@ -111,11 +140,126 @@ Wrangler was chosen over Void/Vite for this first static version to keep tooling
 small. Cloudflare bindings can be added later by introducing a Worker entry point
 and configuring its bindings in `wrangler.jsonc`. The HTML/CSS can stay as it is.
 
-The GL layer is deliberately deferred. A later, optional browser module can mount
-a transparent canvas above the content without taking over its rendering or
-layout. Keep the document usable without graphics support, allow pointer events
-through decorative graphics, and respect reduced-motion preferences when that
-layer is introduced. No renderer, empty canvas, or scroll code is loaded now.
+## Ribbon overlay
+
+The intro keeps the original DP monogram and its entrance around the paper. The
+remaining four cards use broad, smooth swooshes behind their headings. About has
+a shallow bowl, Work a rising sweep, Notes an arch, and Elsewhere a soft dip.
+`SWOOSH_PROFILES` in `swoosh.js` controls their slope, bow, peak depth and the
+position of the nearest point. All retain one continuous left-to-right pass. The strip comes
+from behind the paper around the left edge, crosses the foreground, and dives
+behind the right edge. It then travels down behind the sheet to the next card’s
+left feed, forming a single continuous spiral through the document after the
+monogram. On scrolling away from the intro, its P stalk turns smoothly towards
+the right edge and descends behind the sheet before feeding the next left turn.
+The resting monogram itself is unchanged. The original sticky header, card snapping and footer reveal
+remain in place.
+
+The section themes remain rose, teal, blue, amber and plum. Each card defines
+`--section-accent`, `--ribbon-start` and `--ribbon-end` in `styles.css`; the GL strip
+and its inline SVG fallback share those ribbon colours. Headings and the featured
+project title use the normal black ink. All `.card-copy` content sits at stacking
+level 3, above the canvas at 2; the sticky header sits at 5, above both. Text and
+links retain their ordinary HTML interaction.
+
+`data-ribbon-pose="swoosh"` selects the procedural route. `swoosh.js` measures each
+heading, card and paper boundary at that card’s snap position. The path is fixed
+in document coordinates as the user scrolls, with perspective-correct turns at
+both edges. Heading resize and internal copy scrolling update the measurements.
+The calibration anchors are positioned absolutely and reserve no content space.
+
+The strip has a constant physical width. The middle of the front pass lifts
+closer to the camera, making it appear wider; it narrows as it recedes at the
+edges. XY position, depth and slope ease at the joins, with no extra front-facing
+loops or project-specific detours. Rear connectors remain behind the paper.
+Strip length eases between poses to fit the authored composition.
+
+Cross-section orientation is transported continuously along the fixed track in
+`frames.js`, with a facing guide at each swoosh’s nearest point. This avoids the
+twist caused by recomputing an XY perpendicular near depth-facing tangents;
+hidden joins blend the roll between poses. The monogram retains its original
+frame. Edge turns have a minimum bend radius instead of shrinking to fit narrow
+gutters; the viewport crops the outer arc on small screens. Frame tables rebuild
+with the route, and the existing 480-segment mesh is reused during scrolling.
+
+A one-second ease-in/strong ease-out entrance feeds the monogram from behind the
+paper around the first left edge. Scrolling takes over immediately, and deep
+links skip the entrance. Rendering pauses at rest, when the document is hidden,
+or when the deck is well out of view.
+
+One transparent, pointer-transparent canvas renders the strip and its soft shadow.
+An invisible rounded GL proxy writes only depth to hide the rear feed, without
+capturing or repainting HTML. Camera calibration and the paper proxy live in
+`paper.js`. The shadow uses a silhouette mask and two blur passes, composited at
+12% opacity onto the paper. Mask targets use half CSS resolution, capped at 0.5
+million pixels each; the drawing buffer is capped at 3 million pixels and DPR 1.75.
+Adjust shadow settings in `shadow.js`. This is authored path travel, not a cloth
+simulation.
+
+### Authoring and debugging
+
+Guides start hidden for the design preview. The **Guides** button toggles them
+without changing layout or animation; set `data-ribbon-debug="true"` on `<html>`
+to show them by default. Teal squares/dots
+mark the document anchors, teal paths show resting poses, and purple dashed paths
+show the entrance and connections, including concealed sections. The projected
+SVG uses the same camera as the GL ribbon. Guides are excluded from pointer input
+and their path projection pauses while hidden.
+
+The original DP curve is retained in `assets/ribbon-logo-path.svg`. SVG-backed poses remain available for
+experiments: `data-ribbon-path` selects a source, with optional
+`data-ribbon-path-vertical` and `data-ribbon-path-horizontal` variants that blend
+between 640px and 896px. A single continuous `#ribbon-path` is sampled and cached
+with native SVG APIs. Rectangular viewBoxes are centred without stretching; the
+path’s numeric `stroke-width` controls ribbon width. The default fit preserves a
+shared length. `data-ribbon-fit="artboard"` instead retains authored scale while
+the strip changes length to fit, and `data-ribbon-closed="true"` closes its caps at
+rest. Coordinates must be directly in the viewBox, without transforms.
+
+An SVG may supply ordered JSON colour stops in `<metadata id="ribbon-colors">`,
+using `{ "at": 0, "color": "#9fd3ed" }` entries from 0 to 1. Similarly,
+`<metadata id="ribbon-depth">` accepts `{ "at": 0, "z": 90 }` entries: positions
+are fractions of planar arc length and Z uses SVG units. Equal depths hold a
+plane; differing depths ease between stops. `data-depth="dp"` selects the original
+monogram profile. Distinct palettes compile into the shader once, and connections
+blend adjacent end colours without extra colour buffers, textures or render passes.
+
+The earlier bulb and loop-frame sources are retained as experiments. Regenerate
+the latter with `npm run generate:loop`; `scripts/generate-loop.mjs` exposes width,
+height, radius, stroke, scale, rotation and front/back depth flags. For example:
+
+```sh
+npm run generate:loop -- --width 480 --height 400 --radius 75 --stroke 56 --scale 0.9 --rotation 20
+```
+
+Without JavaScript or WebGL, after context loss, or with reduced motion, the
+monogram and themed SVG folds remain visible. Motion preference changes are
+handled while the page is open. The renderer tries WebGL 2, then WebGL 1.
+
+OGL `1.0.11` is pinned in `package.json`. Its 19 required source modules are
+committed under `public/vendor/ogl/` with the Unlicense, so the browser makes no
+CDN requests and deployment needs no bundler. After updating OGL, regenerate and
+commit these files with:
+
+```sh
+npm run vendor
+```
+
+Geometry and browser-boundary fallback checks use Node's built-in test runner:
+
+```sh
+npm test
+```
+
+These check curve continuity, crossing depth, valid mesh data, normals, flat end
+faces, constant
+length, travel along the fixed track, the straight exit, reversal, the entrance's
+depth and upward edge wrap, valid entrance frames, perspective alignment with the
+DOM paper, fixed document anchoring, complete repeated SVG poses, tangent connectors,
+responsive path interpolation, debug projection, continued travel beyond the logo, card progress across unequal heights, footer clamping, reduced motion,
+and unavailable WebGL.
+Visually check the entrance and resting, intermediate, and fully exited poses on
+desktop/mobile when changing the curves.
 
 References: [existing site](https://dpeek.com/),
 [Cloudflare Static Assets](https://developers.cloudflare.com/workers/static-assets/),

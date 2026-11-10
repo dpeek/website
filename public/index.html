@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" data-ribbon-debug="false">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,13 +9,14 @@
     <link rel="preload" href="/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/deck.js"></script>
+    <script type="module" src="/ribbon/ribbon.js"></script>
   </head>
   <body>
     <div class="page-surface">
       <header class="site-header">
         <div class="site-header-inner container">
-          <a class="identity" href="/" aria-label="David Peek — home">
-            <img src="/assets/monogram.png" width="66" height="70" alt="">
+          <a class="identity" href="#intro" aria-label="David Peek — home">
             <span>David Peek</span>
           </a>
           <nav aria-label="Main navigation">
@@ -25,41 +26,101 @@
         </div>
       </header>
 
-      <main id="main" class="container">
-        <section class="intro" aria-labelledby="intro-heading">
-          <p class="eyebrow">Engineer &amp; product builder · Sydney</p>
+      <main id="main" class="card-deck" tabindex="0" aria-label="Personal site cards">
+        <section id="intro" class="scene-card intro" data-card data-title="Introduction" aria-labelledby="intro-heading">
+          <div class="card-copy">
+          <p class="eyebrow">01 / Hello · Sydney, Australia</p>
           <h1 id="intro-heading">Code is leverage.</h1>
           <p class="lead">I build products, platforms, and tools that help small teams do ambitious things.</p>
-        </section>
-
-        <section id="about" class="section" aria-labelledby="about-heading">
-          <h2 id="about-heading">A little about me</h2>
-          <div class="prose">
-            <p>I’m David, a Sydney-based engineer, founder, and product builder. My work spans frontend platforms, distributed systems, real-time collaboration, and browser automation.</p>
-            <p>I’m interested in how people and AI agents can build better software together, with clearer models, better tools, and faster feedback.</p>
           </div>
+          <figure class="ribbon-stage" id="ribbon-intro" data-ribbon-anchor data-ribbon-label="intro" data-ribbon-path="/assets/ribbon-logo-path.svg" aria-hidden="true">
+            <img src="/assets/monogram-rest.svg" alt="" width="35" height="35">
+          </figure>
         </section>
 
-        <section id="work" class="section" aria-labelledby="work-heading">
-          <h2 id="work-heading">A few things I’m building</h2>
-          <ul class="project-list">
-            <li>
-              <a href="https://estii.com">Estii <span aria-hidden="true">↗</span></a>
-              <p>Estimation and pricing for service providers.</p>
-            </li>
+        <section id="about" class="scene-card" data-card data-title="About" aria-labelledby="about-heading">
+          <div class="card-copy">
+          <p class="eyebrow">02 / A little context</p>
+          <h2 id="about-heading">Curious by default.</h2>
+          <div class="prose">
+            <p>I’m David, a Sydney-based engineer, founder, and product builder. I like turning complicated ideas into things that feel simple to use.</p>
+            <p>My work moves between frontend platforms, distributed systems, real-time collaboration, and the occasional experiment that gets out of hand.</p>
+            <p class="card-aside">Currently exploring how people and AI can build better software together.</p>
+          </div>
+          </div>
+          <figure class="ribbon-stage" id="ribbon-about" data-ribbon-anchor data-ribbon-label="about" data-ribbon-pose="swoosh" aria-hidden="true">
+            <svg class="ribbon-fallback" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none">
+              <defs><linearGradient id="about-ribbon" x1="0" y1="0" x2="1" y2="0"><stop class="ribbon-color-start"/><stop class="ribbon-color-end" offset="1"/></linearGradient></defs>
+              <path d="M-30 95 C200 95 330 25 500 70 S820 190 1030 190" stroke="url(#about-ribbon)" stroke-width="32" stroke-linecap="round"/>
+            </svg>
+          </figure>
+        </section>
+
+        <section id="work" class="scene-card" data-card data-title="Selected work" aria-labelledby="work-heading">
+          <div class="card-copy">
+          <p class="eyebrow">03 / Things in motion</p>
+          <h2 id="work-heading">Small teams.<br>Big possibilities.</h2>
+          <div class="project-feature">
+            <p class="feature-label">Featured project</p>
+            <a class="feature-title" href="https://estii.com">Estii <span aria-hidden="true">↗</span></a>
+            <p>Estimation and pricing for service providers.</p>
+          </div>
+          <ul class="project-list project-list-secondary">
             <li>
               <a href="https://opensurf.ai">OpenSurf <span aria-hidden="true">↗</span></a>
               <p>A framework for building reliable web agents.</p>
             </li>
+            <li><span class="project-name">The workbench</span><p>A rotating collection of prototypes, tools, and unfinished ideas.</p></li>
           </ul>
+          </div>
+          <figure class="ribbon-stage" id="ribbon-work" data-ribbon-anchor data-ribbon-label="work" data-ribbon-pose="swoosh" aria-hidden="true">
+            <svg class="ribbon-fallback" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none">
+              <defs><linearGradient id="work-ribbon" x1="0" y1="0" x2="1" y2="0"><stop class="ribbon-color-start"/><stop class="ribbon-color-end" offset="1"/></linearGradient></defs>
+              <path d="M-30 180 C280 180 730 35 1030 35" stroke="url(#work-ribbon)" stroke-width="32" stroke-linecap="round"/>
+            </svg>
+          </figure>
+        </section>
+
+        <section id="notes" class="scene-card" data-card data-title="Field notes" aria-labelledby="notes-heading">
+          <div class="card-copy">
+            <p class="eyebrow">04 / Field notes · Sample entries</p>
+            <h2 id="notes-heading">Thinking out loud.</h2>
+            <ol class="notes-list">
+              <li><span class="note-label">Making things</span><h3>The value of a small, working prototype</h3><p>Sometimes the fastest way to understand an idea is to give it a shape.</p></li>
+              <li><span class="note-label">Working together</span><h3>Better tools, shorter feedback loops</h3><p>A few thoughts on keeping the distance between a question and an answer small.</p></li>
+            </ol>
+          </div>
+          <figure class="ribbon-stage" id="ribbon-notes" data-ribbon-anchor data-ribbon-label="notes" data-ribbon-pose="swoosh" aria-hidden="true">
+            <svg class="ribbon-fallback" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none">
+              <defs><linearGradient id="notes-ribbon" x1="0" y1="0" x2="1" y2="0"><stop class="ribbon-color-start"/><stop class="ribbon-color-end" offset="1"/></linearGradient></defs>
+              <path d="M-30 165 C220 165 260 25 500 25 S790 135 1030 135" stroke="url(#notes-ribbon)" stroke-width="32" stroke-linecap="round"/>
+            </svg>
+          </figure>
+        </section>
+
+        <section id="elsewhere" class="scene-card closing-card" data-card data-title="Elsewhere" aria-labelledby="elsewhere-heading">
+          <div class="card-copy">
+            <p class="eyebrow">05 / Until next time</p>
+            <h2 id="elsewhere-heading">More to come.</h2>
+            <p class="lead">A place for projects, ideas, and whatever comes next.</p>
+            <a class="text-link" href="https://github.com/dpeek">Find me on GitHub <span aria-hidden="true">↗</span></a>
+            <p class="closing-signature">David Peek · Made in Sydney</p>
+          </div>
+          <figure class="ribbon-stage" id="ribbon-elsewhere" data-ribbon-anchor data-ribbon-label="elsewhere" data-ribbon-pose="swoosh" aria-hidden="true">
+            <svg class="ribbon-fallback" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none">
+              <defs><linearGradient id="elsewhere-ribbon" x1="0" y1="0" x2="1" y2="0"><stop class="ribbon-color-start"/><stop class="ribbon-color-end" offset="1"/></linearGradient></defs>
+              <path d="M-30 55 C200 55 300 190 530 190 S820 130 1030 130" stroke="url(#elsewhere-ribbon)" stroke-width="32" stroke-linecap="round"/>
+            </svg>
+          </figure>
         </section>
       </main>
 
     </div>
-
+    <div class="footer-snap" aria-hidden="true"></div>
     <footer class="site-footer container">
       <p>David Peek</p>
       <a href="https://github.com/dpeek">GitHub <span aria-hidden="true">↗</span></a>
     </footer>
+    <button class="ribbon-debug-toggle" data-ribbon-debug-toggle type="button" aria-pressed="false" hidden>Guides: off</button>
   </body>
 </html>
