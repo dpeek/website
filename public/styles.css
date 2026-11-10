@@ -1,0 +1,376 @@
+/* Latin variable fonts from Google Fonts, served locally with the site. */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/assets/fonts/space-grotesk-latin-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-latin-variable.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-paper: #faf9f6;
+  --color-background: #eae7e1;
+  --color-ink: #242322;
+  --color-muted: #65615d;
+  --color-accent: #a71b56;
+  --color-rule: #dedad4;
+  --surface-radius: 4px;
+  --surface-edge: linear-gradient(
+    to bottom left,
+    rgb(255 255 255 / 100%),
+    rgb(255 255 255 / 95%) 30%,
+    rgb(255 255 255 / 55%) 55%,
+    rgb(52 42 30 / 4%) 75%,
+    rgb(52 42 30 / 18%)
+  );
+  --content-width: 64rem;
+  --prose-width: 62ch;
+  --gutter: clamp(1.25rem, calc(0.45rem + 4vw), 3rem);
+  --surface-margin: clamp(0.5rem, calc(4.5vw - 0.4rem), 2.5rem);
+  --paper-texture: url("/assets/paper-grain.svg");
+  --section-space: clamp(3rem, 7vw, 6rem);
+  --header-padding: clamp(1.5rem, calc(1.25rem + 1.25vw), 2rem);
+  /* Reach the viewport edges on small screens, tapering to a 2% overhang. */
+  --header-expanded-width: clamp(102%, calc(100% + 4rem - 8vw), 100vw);
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Keep the mobile full-bleed header background within the viewport. */
+  overflow-x: clip;
+  background: var(--paper-texture) repeat, var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-block-start: calc(var(--header-padding) * 2 + 2.75rem + 1.5rem);
+}
+
+body {
+  inline-size: min(72rem, calc(100% - var(--surface-margin) * 2));
+  margin: var(--surface-margin) auto 0;
+  isolation: isolate;
+  font-size: 1rem;
+}
+
+/* The paper passes over the footer, which remains on the background below. */
+.page-surface {
+  position: relative;
+  z-index: 1;
+  min-block-size: calc(100svh - var(--surface-margin));
+  background: var(--paper-texture) repeat, var(--color-paper);
+  border-radius: var(--surface-radius);
+  box-shadow:
+    0 1px 2px rgb(52 42 30 / 5%),
+    0 8px 24px rgb(52 42 30 / 4%),
+    0 24px 64px rgb(52 42 30 / 3%);
+}
+
+/* A 1px gradient rim suggests a light source above and to the right.
+   Mask out the middle so the grain and layout remain untouched. */
+.page-surface::after,
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 100%;
+  transform: translateX(-50%);
+  padding: 1px;
+  border-radius: var(--surface-radius);
+  background: var(--surface-edge);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  max-inline-size: 14ch;
+  font-size: clamp(3rem, 1.75rem + 5vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+}
+
+::selection {
+  background: #f0c8da;
+  color: var(--color-ink);
+}
+
+/* Layout: one centered shell, with a shorter measure for reading. */
+.container {
+  inline-size: min(var(--content-width), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+.site-header-inner,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  padding-block: var(--header-padding);
+}
+
+/* Only this decorative layer expands; the header's layout never changes. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--paper-texture) repeat, var(--color-paper);
+  border-radius: var(--surface-radius);
+}
+
+.site-header::before,
+.site-header::after {
+  /* Flatten each bottom corner as its remaining viewport gap closes.
+     Radius percentages resolve against this layer's own dimensions. */
+  --header-bottom-radius: clamp(0px, calc((100vw - 100%) / 2), var(--surface-radius));
+  border-bottom-left-radius: var(--header-bottom-radius);
+  border-bottom-right-radius: var(--header-bottom-radius);
+}
+
+/* Expand the background once the paper's top margin has scrolled away.
+   Older browsers retain the sticky header without the decorative expansion. */
+.site-header::after {
+  opacity: 0;
+}
+
+@supports (animation-timeline: scroll()) and (animation-range: 0px 1px) {
+  .site-header::before,
+  .site-header::after {
+    animation: header-elevation linear both, header-corners linear both;
+    animation-timeline: scroll(root block), scroll(root block);
+    animation-range:
+      var(--surface-margin) calc(var(--surface-margin) + 3rem),
+      0px var(--surface-margin);
+  }
+
+  .site-header::after {
+    animation-name: header-emboss, header-corners;
+  }
+}
+
+/* Finish squaring the top edge exactly when the header reaches the viewport. */
+@keyframes header-corners {
+  from {
+    border-top-left-radius: var(--surface-radius);
+    border-top-right-radius: var(--surface-radius);
+  }
+  to {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+@keyframes header-elevation {
+  from {
+    inline-size: 100%;
+    box-shadow: 0 2px 4px rgb(52 42 30 / 0%), 0 12px 24px -12px rgb(52 42 30 / 0%);
+  }
+  to {
+    inline-size: var(--header-expanded-width);
+    box-shadow: 0 2px 4px rgb(52 42 30 / 3%), 0 12px 24px -12px rgb(52 42 30 / 10%);
+  }
+}
+
+@keyframes header-emboss {
+  from {
+    inline-size: 100%;
+    opacity: 0;
+  }
+  to {
+    inline-size: var(--header-expanded-width);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --header-expanded-width: 100%;
+  }
+}
+
+.identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.identity img {
+  inline-size: 2.125rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  text-decoration: none;
+}
+
+.intro {
+  padding-block: clamp(4rem, 10vw, 8rem) var(--section-space);
+}
+
+.eyebrow {
+  margin-block-end: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.lead {
+  max-inline-size: 39ch;
+  margin-block-start: 1.75rem;
+  color: var(--color-muted);
+  font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.625rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.section {
+  border-block-start: 1px solid var(--color-rule);
+  padding-block: var(--section-space);
+}
+
+.section h2 {
+  margin-block-end: 1.5rem;
+}
+
+.prose {
+  max-inline-size: var(--prose-width);
+}
+
+.prose > * + * {
+  margin-block-start: 1.25em;
+}
+
+.project-list {
+  display: grid;
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.project-list a {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.project-list p {
+  max-inline-size: var(--prose-width);
+  margin-block-start: 0.5rem;
+  color: var(--color-muted);
+}
+
+.site-footer {
+  /* Sticky preserves the footer's natural height in the scrollable document. */
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 0;
+  min-block-size: 10rem;
+  padding-block: 2.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.site-footer:focus-within {
+  /* Let keyboard navigation scroll to a link that the paper still covers. */
+  position: relative;
+}
+
+/* Tablet: increase body type and split the project list. */
+@media (min-width: 40rem) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  .project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
