@@ -1,0 +1,91 @@
+/* A continuous document, sharing the site's fonts and paper without card snapping. */
+html.resume-page { scroll-snap-type: none; scroll-padding: 0; }
+.print-button {
+  display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem;
+  padding: 0; border: 0; border-radius: var(--surface-radius);
+  background: none; color: var(--color-muted); cursor: pointer;
+}
+.print-button:hover { color: var(--color-ink); background: rgb(36 35 34 / 5%); }
+.resume { max-inline-size: 58rem; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) clamp(3rem, 7vw, 6rem); font-size: 1rem; line-height: 1.7; }
+.resume-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 2rem; align-items: center; margin-block-end: 3.5rem; }
+.resume h1 { font-size: clamp(2.75rem, 2rem + 3vw, 4rem); max-inline-size: none; }
+.resume-title { margin-block-start: 1rem; font-family: var(--font-heading); font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); font-weight: 500; line-height: 1.4; letter-spacing: -0.025em; }
+.resume-specialisms { margin-block-start: 0.5rem; color: var(--color-muted); max-inline-size: 40ch; line-height: 1.5; }
+.resume-portrait { inline-size: clamp(5rem, 13vw, 9rem); block-size: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 1px var(--color-rule); }
+.resume-contact { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; margin: 0.75rem 0 0; color: var(--color-muted); font-size: 0.8125rem; }
+.resume-section { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 2rem; margin-block-start: 3rem; }
+.resume-section > h2 { max-inline-size: none; font-size: 0.75rem; line-height: 1.6; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-muted); padding-block-start: 0.25rem; }
+.resume-section-content { min-inline-size: 0; }
+.resume-summary p + p { margin-block-start: 1rem; }
+.resume-jobs { display: grid; gap: 3rem; }
+.resume-job-header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; margin-block-end: 1rem; }
+.resume-job h3 { font-size: 1.125rem; line-height: 1.35; font-weight: 600; }
+.resume-company { display: inline-block; margin-block-start: 0.25rem; font-weight: 500; }
+.resume-dates { flex-shrink: 0; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.resume-job ul { padding-inline-start: 1.1rem; margin-block: 0.75rem 0; }
+.resume-job li { padding-inline-start: 0.2rem; margin-block-start: 0.4rem; }
+.resume-job li::marker { color: var(--color-muted); font-size: 0.8em; }
+.resume-job h4 { font-size: 0.8125rem; margin-block: 1.25rem 0; font-weight: 600; }
+.resume-job h4 + ul { margin-block-start: 0.4rem; }
+.resume-insight { margin-block-start: 1.25rem; }
+.resume-skills { display: grid; gap: 0.65rem; margin-block: 0; }
+.resume-skills > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.4rem 1rem; }
+.resume-skills dt { font-weight: 600; font-size: 0.875rem; }
+.resume-skills dd { margin: 0; }
+.print-label { display: none; }
+
+@media (max-width: 45rem) {
+  .resume-section { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
+  .resume-job-header { flex-wrap: wrap; }
+  .resume-job-header > div { flex-basis: 100%; }
+  .resume-hero { gap: 1.5rem 1rem; }
+  .resume-skills > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 25rem) {
+  .resume-hero { grid-template-columns: minmax(0, 1fr); }
+  .resume-portrait { grid-row: 1; inline-size: 5rem; }
+  .resume-page .site-header-inner { gap: 0.5rem; }
+  .resume-page .site-header nav { gap: 0.75rem; font-size: 0.875rem; }
+}
+
+@page { size: A4; margin: 12mm 15mm; }
+@media print {
+  html.resume-page { background: #fff; color: #111; overflow: visible; }
+  .resume-page body { inline-size: auto; margin: 0; font-size: 9.5pt; isolation: auto; }
+  .resume-page .page-surface { background: #fff; border: 0; border-radius: 0; box-shadow: none; min-block-size: 0; }
+  .resume-page .page-surface::after, .resume-page .site-header, .resume-page .site-footer, .screen-label { display: none; }
+  .print-label { display: inline; }
+  .resume { max-inline-size: none; padding: 0; font-size: 9.25pt; line-height: 1.28; }
+  .resume-hero { display: block; position: relative; min-block-size: 23mm; margin-block-end: 4mm; break-inside: avoid; }
+  .resume-hero > div { margin-inline-end: 30mm; }
+  .resume-contact .resume-print-action { display: none; }
+  .resume h1 { font-size: 26pt; }
+  .resume-title { font-size: 12pt; margin-block-start: 2mm; }
+  .resume-specialisms { font-size: 9.5pt; color: #333; margin-block-start: 1mm; max-inline-size: none; }
+  .resume-portrait { position: absolute; inset-block-start: 0; inset-inline-end: 0; inline-size: 23mm; block-size: 23mm; box-shadow: none; }
+  .resume-contact { display: block; font-size: 8pt; margin-block-start: 3mm; color: #333; }
+  .resume-contact li { display: inline-block; margin-inline-end: 4mm; white-space: nowrap; }
+  .resume a { color: inherit; text-decoration: none; }
+  .resume-section { display: block; margin-block-start: 3mm; }
+  .resume-section > h2 { font-size: 8pt; color: #444; margin-block-end: 2mm; padding: 0; break-after: avoid; }
+  .resume-summary p + p { margin-block-start: 1.5mm; }
+  .resume-jobs { display: block; }
+  .resume-job { margin-block-start: 3mm; }
+  .resume-job:first-child { margin-block-start: 0; }
+  .resume-job-header { display: block; position: relative; margin-block-end: 2mm; break-inside: avoid; break-after: avoid; }
+  .resume-job-header > div { margin-inline-end: 32mm; }
+  .resume-job h3 { display: inline; font-size: 10pt; }
+  .resume-company { display: inline; font-size: 9.5pt; margin-block-start: 0; }
+  .resume-company::before { content: " · "; }
+  .resume-dates { position: absolute; inset-block-start: 0; inset-inline-end: 0; font-size: 8.5pt; color: #333; white-space: nowrap; }
+  .resume-job ul { margin-block-start: 1.5mm; padding-inline-start: 3.5mm; }
+  .resume-job li { margin-block-start: 0.4mm; padding-inline-start: 0.5mm; break-inside: avoid; }
+  .resume-job h4 { font-size: 9pt; margin-block-start: 1.5mm; break-after: avoid; }
+  .resume-job h4 + ul { margin-block-start: 1mm; }
+  .resume-insight { margin-block-start: 2mm; }
+  .resume-earlier-career { break-before: page; margin-block-start: 0; }
+  .resume-skills { gap: 1.5mm; }
+  .resume-skills > div { grid-template-columns: 27mm minmax(0, 1fr); gap: 3mm; break-inside: avoid; }
+  .resume-skills dt { font-size: 9pt; }
+  .resume p { widows: 3; orphans: 3; }
+}

@@ -28,6 +28,10 @@ or constitute a browser/accessibility test.
 
 - `public/index.html` — semantic home page; starter copy adapted from the existing site.
 - `public/styles.css` — base typography, colors, layout, and responsive rules.
+- `public/resume.html` — standalone résumé at `/resume`, with content from the existing site.
+- `public/resume.css` — responsive reading layout and a separate A4 print layout.
+- `public/resume.js` — printer icon action and measured clearance for the shared sticky header / revealed footer.
+- `public/assets/david-peek.jpg` — locally served portrait from the supplied media URL.
 - `public/deck.js` — vertical card navigation, active section links, and measured header/footer clearance.
 - `public/deck-position.js` — shared snap-position measurement and continuous scene progress.
 - `public/assets/monogram.png` — supplied DP monogram, used unchanged as the favicon.

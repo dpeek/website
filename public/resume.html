@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU" class="resume-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="David Peek — Lead / Staff Software Engineer in Sydney. Experience in AI-native systems, automation and distributed architecture.">
+    <title>Résumé — David Peek</title>
+    <link rel="canonical" href="https://dpeek.com/resume">
+    <link rel="icon" href="/assets/monogram.png" type="image/png">
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/resume.css">
+    <script type="module" src="/resume.js"></script>
+  </head>
+  <body>
+    <div class="page-surface">
+      <header class="site-header">
+        <div class="site-header-inner container">
+          <a class="identity" href="/#intro" aria-label="David Peek — home">David Peek</a>
+          <nav aria-label="Main navigation">
+            <a href="/#about">About</a>
+            <a href="/#work">Work</a>
+            <a href="/resume" aria-current="page">Résumé</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main" class="resume">
+        <header class="resume-hero">
+          <div>
+            <h1>David Peek</h1>
+            <p class="resume-title">Lead / Staff Software Engineer</p>
+            <p class="resume-specialisms">AI-native systems, automation &amp; distributed architecture</p>
+          </div>
+          <img class="resume-portrait" src="/assets/david-peek.jpg" alt="David Peek" width="144" height="144" decoding="async">
+          <ul class="resume-contact" aria-label="Location and profiles">
+            <li>Sydney, Australia</li>
+            <li><a href="https://dpeek.com">dpeek.com</a></li>
+            <li><a href="https://github.com/dpeek">github.com/dpeek</a></li>
+            <li><a href="https://www.linkedin.com/in/dpeekdotcom/"><span class="screen-label">LinkedIn</span><span class="print-label">linkedin.com/in/dpeekdotcom</span></a></li>
+            <li class="resume-print-action">
+              <button class="print-button" type="button" data-print-resume aria-label="Print résumé" title="Print résumé" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-3"/>
+                  <path d="M7 14h10v7H7zM17 11h.01"/>
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </header>
+
+        <section class="resume-section" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Summary</h2>
+          <div class="resume-section-content resume-summary">
+            <p>Staff-level engineer with 15+ years’ experience designing and shipping complex systems across frontend platforms, distributed infrastructure, and AI-native automation.</p>
+            <p>Combines deep technical execution with product and commercial understanding, with a track record of building high-leverage systems in small teams, from multi-platform video SDKs used by major broadcasters to an offline-first commercial estimation platform and a next-generation browser automation runtime.</p>
+          </div>
+        </section>
+
+        <section class="resume-section" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Experience</h2>
+          <div class="resume-section-content resume-jobs">
+            <article class="resume-job">
+              <header class="resume-job-header">
+                <div><h3>Co-founder</h3><a class="resume-company" href="https://opensurf.ai">OpenSurf</a></div>
+                <p class="resume-dates"><time datetime="2025">2025</time> — Present</p>
+              </header>
+              <p>Building an AI-native browser automation platform focused on reliable, local-first agent execution.</p>
+              <ul>
+                <li>Designed and implemented a typed actor runtime for coordinating browser sessions, agents, and UI across Playwright and Chrome extension environments, using synchronized TinyBase stores and RPC-style communication.</li>
+                <li>Built a semantic graph and fingerprinting system to replace brittle DOM selectors with resilient, structure-aware targeting across UI changes.</li>
+                <li>Developed a deterministic validation platform for browser automation, enabling repeatable testing, regression detection, and safe evolution of agent behaviour.</li>
+                <li>Architected a local-first execution model to avoid limitations of cloud browsers (latency, blocking, auth fragility).</li>
+                <li>Built tooling for artefact capture, replay, and scoring of automation workflows (DOM snapshots, screenshots, semantic state).</li>
+              </ul>
+              <h4>Impact</h4>
+              <ul>
+                <li>Established the core technical foundation for reliable web automation beyond script-based approaches.</li>
+                <li>Enabled measurable benchmarking and validation of agent performance.</li>
+              </ul>
+            </article>
+
+            <article class="resume-job">
+              <header class="resume-job-header">
+                <div><h3>Co-founder &amp; CTO</h3><a class="resume-company" href="https://estii.com">Estii</a></div>
+                <p class="resume-dates"><time datetime="2021">2021</time> — Present</p>
+              </header>
+              <p>Built and operated a commercial estimation platform for services businesses, replacing spreadsheet-based workflows with a structured, real-time system.</p>
+              <ul>
+                <li>Architected an offline-first, real-time collaborative system using Next.js, Replicache, and Cloudflare Durable Objects.</li>
+                <li>Designed a typed document graph model and shared calculation engine linking scope, pricing, scheduling, and forecasting.</li>
+                <li>Built a financially correct feedback loop between estimation and scheduling, handling complex pricing models (multi-currency, tiered pricing, margins, recurring services).</li>
+                <li>Implemented a heuristic scheduling engine exploring and ranking valid project plans under business constraints.</li>
+                <li>Designed an asynchronous forecasting pipeline to aggregate distributed deal data under serverless memory constraints.</li>
+                <li>Built full platform infrastructure: sync, schema validation (Zod), migrations, backups, exports, E2E automation, and CI/CD.</li>
+              </ul>
+              <h4>Technical scope</h4>
+              <ul>
+                <li>Custom replication model with cross-entity sync (between deal and workspace).</li>
+                <li>Memoized calculation engine with selective invalidation.</li>
+                <li>Distributed data model using Durable Objects (sharded by workspace/deal).</li>
+                <li>Comprehensive unit, integration and E2E test suite.</li>
+                <li>Automated product documentation pipeline (screenshots and videos update on CI).</li>
+              </ul>
+              <h4>Commercial outcomes</h4>
+              <ul>
+                <li>30 active users across 3 paying customers ($30K ARR).</li>
+                <li>Supported multi-million EUR deal pipelines (10M+ handled by a single customer).</li>
+                <li>Zero major incidents or data loss over 4+ years of operation.</li>
+              </ul>
+              <p class="resume-insight"><strong>Key insight:</strong> Delivered a high-complexity, financially critical system with a two-person team by investing heavily in system primitives and automation.</p>
+            </article>
+
+            <article class="resume-job resume-earlier-career">
+              <header class="resume-job-header">
+                <div><h3>Director of Solution Engineering</h3><a class="resume-company" href="https://deltatre.com">Deltatre</a></div>
+                <p class="resume-dates"><time datetime="2017">2017</time> — <time datetime="2021">2021</time></p>
+              </header>
+              <p>Led solution design and commercial estimation for large-scale video platform integrations.</p>
+              <ul>
+                <li>Owned end-to-end RFP response process for $1–5M+ deals across OTT video platforms.</li>
+                <li>Translated ambiguous client requirements into scoped architecture, delivery plans, and pricing models.</li>
+                <li>Built structured estimation workflows that later evolved into Estii.</li>
+                <li>Coordinated stakeholders across design, frontend, backend, video delivery, and infrastructure teams.</li>
+                <li>Influenced product roadmap through analysis of pipeline demand.</li>
+              </ul>
+              <h4>Scope</h4>
+              <ul>
+                <li>Video ingest, encoding, DRM (Widevine, FairPlay), streaming (HLS).</li>
+                <li>Authentication, payments, analytics, ad integration.</li>
+                <li>Multi-platform frontend delivery.</li>
+              </ul>
+              <h4>Impact</h4>
+              <ul>
+                <li>Developed data-driven estimation workflow that increased accuracy and improved delivery margins.</li>
+                <li>Key role in winning DAZN and WWE, growing revenue to $40M leading to a $130M acquisition.</li>
+              </ul>
+            </article>
+
+            <article class="resume-job">
+              <header class="resume-job-header">
+                <div><h3>Lead Frontend Engineer / Architect</h3><a class="resume-company" href="https://deltatre.com">Deltatre</a></div>
+                <p class="resume-dates"><time datetime="2009">2009</time> — <time datetime="2017">2017</time></p>
+              </header>
+              <p>Led development of a cross-platform application SDK powering OTT apps across web, mobile, and connected devices.</p>
+              <ul>
+                <li>Built a multi-platform SDK enabling shared code across 20+ device platforms (Web, iOS, Android, Samsung, PlayStation, LG, etc.).</li>
+                <li>Designed a runtime abstraction layer spanning HTML, Flash, and native (OpenGL/SDL) environments.</li>
+                <li>Developed a UI framework, component system, and application architecture.</li>
+                <li>Led a team building tooling for cross-device testing and deployment.</li>
+              </ul>
+              <h4>Impact</h4>
+              <ul>
+                <li>SDK used in applications for BBC, ITV, DAZN, WWE Network, Channel 5, YouView, and others.</li>
+                <li>Enabled reuse of application logic across a fragmented device ecosystem.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="resume-section" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <dl class="resume-section-content resume-skills">
+            <div><dt>Languages</dt><dd>TypeScript, JavaScript</dd></div>
+            <div><dt>Architecture</dt><dd>Distributed systems, offline-first sync, actor models</dd></div>
+            <div><dt>AI / Automation</dt><dd>LLM-driven workflows, agent systems, browser automation</dd></div>
+            <div><dt>Frontend</dt><dd>React, Next.js, Tailwind</dd></div>
+            <div><dt>Infrastructure</dt><dd>Cloudflare, AWS, Vercel</dd></div>
+            <div><dt>Data</dt><dd>Replicache, TinyBase, Zod, Drizzle</dd></div>
+            <div><dt>Testing</dt><dd>Playwright, E2E automation, deterministic validation systems</dd></div>
+          </dl>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer container">
+      <p>Made with ✨ by David Peek in Sydney</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://github.com/dpeek">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/dpeekdotcom">X <span aria-hidden="true">↗</span></a>
+        <a href="https://bsky.app/profile/dpeek.com">Bluesky <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/dpeekdotcom/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>
