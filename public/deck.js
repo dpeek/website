@@ -98,9 +98,11 @@ function updateDebugToggle() {
   debugToggle.textContent = `Guides: ${enabled ? 'on' : 'off'}`;
   window.dispatchEvent(new Event('ribbondebugchange'));
 }
-debugToggle.hidden = false;
-debugToggle.addEventListener('click', () => {
-  document.documentElement.dataset.ribbonDebug = document.documentElement.dataset.ribbonDebug === 'true' ? 'false' : 'true';
+if (debugToggle) {
+  debugToggle.hidden = false;
+  debugToggle.addEventListener('click', () => {
+    document.documentElement.dataset.ribbonDebug = document.documentElement.dataset.ribbonDebug === 'true' ? 'false' : 'true';
+    updateDebugToggle();
+  });
   updateDebugToggle();
-});
-updateDebugToggle();
+}

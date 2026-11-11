@@ -1,0 +1,49 @@
+.work-page-title { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.work-card { display: flex; }
+.work-card .work-card-content {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem);
+  inline-size: 100%; max-inline-size: none; padding-inline-end: 0;
+}
+.work-copy { min-inline-size: 0; }
+.work-copy .eyebrow { margin-block-end: 1rem; }
+.work-copy h2 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+.work-summary { margin-block-start: 1.25rem; max-inline-size: 32ch; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.4; text-wrap: pretty; }
+.work-description { margin-block-start: 1rem; color: var(--color-muted); font-size: 0.9375rem; max-inline-size: 45ch; }
+.work-tags { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0; margin: 1.25rem 0 0; list-style: none; color: var(--color-muted); font-size: 0.75rem; }
+.work-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-block-start: 1.25rem; font-size: 0.9375rem; }
+.work-actions a { display: inline-flex; align-items: center; gap: 0.35em; min-block-size: 2.75rem; }
+.work-story-link { font-weight: 600; }
+.work-media { margin: 0; min-inline-size: 0; border-radius: var(--surface-radius); overflow: hidden; }
+.work-media img { inline-size: 100%; block-size: auto; }
+.work-media { box-shadow: 0 2px 4px rgb(36 35 34 / 5%), 0 16px 32px -16px rgb(36 35 34 / 25%); }
+#estii { --section-accent: #197c68; }
+#streamwolf { --section-accent: #7041b5; }
+#opensurf { --section-accent: #087c98; }
+#verifi-labs { --section-accent: #097b9b; }
+#everstock { --section-accent: #626b4b; }
+
+@media (max-width: 47.999rem) {
+  .work-card .work-card-content { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .work-copy h2 { font-size: clamp(2.25rem, 7vw, 3rem); }
+  .work-copy .eyebrow { margin-block-end: 0.75rem; }
+  .work-summary { margin-block-start: 0.75rem; }
+  .work-description { margin-block-start: 0.75rem; }
+  .work-tags { margin-block-start: 0.75rem; }
+  .work-actions { margin-block-start: 0.5rem; }
+  .work-media { max-inline-size: 32rem; inline-size: 100%; margin-inline: auto; }
+}
+
+/* Detail pages are ordinary documents; only the index uses snapping cards. */
+html.work-detail-page { scroll-snap-type: none; scroll-padding: 0; }
+.work-detail { max-inline-size: 58rem; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) clamp(3rem, 7vw, 6rem); }
+.work-back { display: inline-flex; min-block-size: 2.75rem; align-items: center; font-size: 0.875rem; margin-block-end: 1.5rem; }
+.work-detail h1 { max-inline-size: 16ch; font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+.work-detail .lead { max-inline-size: 45ch; }
+.work-detail .work-media { margin-block: 3rem; }
+.work-detail-copy { max-inline-size: 65ch; font-size: 1rem; }
+.work-detail-copy section + section { margin-block-start: 2.5rem; }
+.work-detail-copy h2 { max-inline-size: none; font-size: 1.5rem; line-height: 1.25; margin-block-end: 1rem; }
+.work-detail-copy p + p { margin-block-start: 1rem; }
+.work-detail-copy ul { margin-block: 1rem 0; padding-inline-start: 1.2rem; }
+.work-detail-copy li + li { margin-block-start: 0.5rem; }

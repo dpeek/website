@@ -144,8 +144,9 @@ test('edge turns keep adjacent ribbon frames smooth without folding the strip', 
 
 test('each swoosh retains its broad front face after travelling through the full deck', () => {
   const context = fixture(1487);
-  const frames = Array.from({ length: 5 }, (_, i) => ({ center: [0, -i * 3], scale: 1 }));
-  const definitions = [sampleMonogram(960), ...Object.keys(SWOOSH_PROFILES).map((variant, i) =>
+  const variants = ['about', 'work', 'contact'];
+  const frames = Array.from({ length: variants.length + 1 }, (_, i) => ({ center: [0, -i * 3], scale: 1 }));
+  const definitions = [sampleMonogram(960), ...variants.map((variant, i) =>
     createSwooshPath({ ...context, frame: frames[i + 1], variant }))];
   const route = compileSceneRoute({ frames }, definitions), ribbon = createRibbon(480);
   ribbon.configureRoute(route);

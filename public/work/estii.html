@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" class="work-detail-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Building an offline-first, real-time estimation platform for service providers.">
+    <title>Estii — David Peek</title>
+    <link rel="canonical" href="https://dpeek.com/work/estii">
+    <link rel="icon" href="/assets/monogram.png" type="image/png">
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/work.css">
+    <script type="module" src="/site-chrome.js"></script>
+  </head>
+  <body>
+    <div class="page-surface">
+      <header class="site-header">
+        <div class="site-header-inner container">
+          <a class="identity" href="/" aria-label="David Peek — home">David Peek</a>
+          <nav aria-label="Main navigation">
+            <a href="/work" aria-current="page">Work</a>
+            <a href="/resume">Résumé</a>
+          </nav>
+        </div>
+      </header>
+      <main id="main" class="work-detail">
+        <a class="work-back" href="/work#estii">← All work</a>
+        <article>
+          <header>
+            <p class="eyebrow">Estii · Co-founder &amp; CTO · 2021 — Present</p>
+            <h1>Making complex estimates feel simple.</h1>
+            <p class="lead">A collaborative platform that connects scope, pricing, scheduling and forecasting, replacing spreadsheet-based workflows with a structured, real-time system.</p>
+            <div class="work-actions"><a href="https://estii.com">Visit estii.com <span aria-hidden="true">↗</span></a></div>
+          </header>
+          <figure class="work-media">
+            <img src="/assets/work/estii.png" alt="Estii pipeline forecasts showing deal stages and revenue projections" width="2978" height="1906" decoding="async">
+          </figure>
+          <div class="work-detail-copy">
+            <section aria-labelledby="estii-system">
+              <h2 id="estii-system">A shared model for commercial work</h2>
+              <p>I co-founded Estii and built its platform around a typed document graph and shared calculation engine. Scope, pricing, scheduling and forecasting are connected parts of the same model.</p>
+              <p>The system handles multi-currency and tiered pricing, margins and recurring services, with a financially correct feedback loop between estimation and scheduling.</p>
+            </section>
+            <section aria-labelledby="estii-collaboration">
+              <h2 id="estii-collaboration">Local-first, real-time collaboration</h2>
+              <p>The platform uses Next.js, Replicache and Cloudflare Durable Objects, with data sharded by workspace and deal. A custom replication model handles cross-entity sync while a memoized calculation engine selectively invalidates affected calculations.</p>
+            </section>
+            <section aria-labelledby="estii-foundations">
+              <h2 id="estii-foundations">Investing in the foundations</h2>
+              <ul>
+                <li>A heuristic scheduling engine explores and ranks valid project plans under business constraints.</li>
+                <li>An asynchronous forecasting pipeline aggregates distributed deal data within serverless memory limits.</li>
+                <li>Schema validation, migrations, backups and exports support day-to-day operation.</li>
+                <li>Unit, integration and E2E tests sit alongside an automated product documentation pipeline.</li>
+              </ul>
+              <p>A two-person team delivered a high-complexity, financially critical system by investing heavily in system primitives and automation.</p>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+    <footer class="site-footer container">
+      <p>Made with ✨ by David Peek in Sydney</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://github.com/dpeek">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/dpeekdotcom">X <span aria-hidden="true">↗</span></a>
+        <a href="https://bsky.app/profile/dpeek.com">Bluesky <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/dpeekdotcom/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>

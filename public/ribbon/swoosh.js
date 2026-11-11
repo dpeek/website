@@ -5,7 +5,7 @@ export const SWOOSH_PROFILES = {
   about: { slope: 0.7, bow: -0.42, peak: 0.7, near: 0.36 },
   work: { slope: -1.1, bow: 0.18, peak: 1.15, near: 0.64 },
   notes: { slope: -0.25, bow: -0.8, peak: 0.9, near: 0.42 },
-  elsewhere: { slope: 0.5, bow: 0.6, peak: 0.75, near: 0.68 },
+  contact: { slope: 0.5, bow: 0.6, peak: 0.75, near: 0.68 },
 };
 const cubic = (points, a, b, c, d, steps = 100) => {
   for (let i = points.length ? 1 : 0; i <= steps; i++) {

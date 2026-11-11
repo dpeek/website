@@ -28,9 +28,14 @@ or constitute a browser/accessibility test.
 
 - `public/index.html` — semantic home page; starter copy adapted from the existing site.
 - `public/styles.css` — base typography, colors, layout, and responsive rules.
+- `public/work.html` — `/work`, a vertical snapping card for each project, without GL.
+- `public/work.css` — responsive work cards and continuous project detail layout.
+- `public/work/estii.html` — first optional project story at `/work/estii`.
+- `public/assets/work/` — locally served project screenshots.
+- `public/site-chrome.js` — shared header/footer measurements for continuous pages.
 - `public/resume.html` — standalone résumé at `/resume`, with content from the existing site.
 - `public/resume.css` — responsive reading layout and a separate A4 print layout.
-- `public/resume.js` — printer icon action and measured clearance for the shared sticky header / revealed footer.
+- `public/resume.js` — printer icon action, importing the shared header/footer measurements.
 - `public/assets/david-peek.jpg` — locally served portrait from the supplied media URL.
 - `public/deck.js` — vertical card navigation, active section links, and measured header/footer clearance.
 - `public/deck-position.js` — shared snap-position measurement and continuous scene progress.
@@ -59,13 +64,13 @@ and the outer paper margin from `0.5rem` to `2.5rem`, using viewport-based
 `clamp()` values. Header padding, heading sizes, and section spacing are fluid
 too. A `48rem` breakpoint puts the copy and ribbon anchor side by side.
 
-Five vertical cards provide placeholder content for Introduction, About, Work,
-Field notes, and Elsewhere. The document uses native `scroll-snap-type: y mandatory`;
+Four vertical cards introduce David, describe how he works, show Estii and
+OpenSurf side by side, and invite contact. The document uses native `scroll-snap-type: y mandatory`;
 there is no nested carousel, wheel interception, or swipe library. Each card fits
 the viewport with equal space reserved for the measured header and footer. Long
 copy scrolls within its card and becomes keyboard-focusable when it overflows.
 The last card's snap position reveals the footer without a separate final scroll.
-Header section links scroll to measured snap positions. Up/Down and
+The header links to Work and Résumé. Up/Down and
 Home/End navigate cards when the main region itself has keyboard focus. Native
 links and scrolling still work without JavaScript. A normal-flow end marker
 provides a final snap target for the footer reveal; the sticky footer itself
@@ -144,11 +149,36 @@ Wrangler was chosen over Void/Vite for this first static version to keep tooling
 small. Cloudflare bindings can be added later by introducing a Worker entry point
 and configuring its bindings in `wrangler.jsonc`. The HTML/CSS can stay as it is.
 
+## Work pages
+
+`/work` uses the home page’s native vertical snapping, sticky header, paper and
+revealed footer, with one card per project. It loads `deck.js` without the optional
+ribbon renderer or debugging controls. Work stays active in the header while
+moving between cards. Long card content remains internally scrollable.
+
+Edit the ordinary HTML in `public/work.html` to add or reorder a project. Each
+section has `data-card`, a stable ID for fragment links, an accessible heading,
+copy, actions and an image. Update the visible counters when changing the list.
+Only add a story link when the corresponding detail page exists. Other projects
+can link straight to their website.
+
+Detail pages live at `public/work/<slug>.html`; Cloudflare serves them at
+`/work/<slug>`. `work/estii.html` demonstrates the layout and return link. These
+are continuous documents using `site-chrome.js`, rather than snapping decks.
+No router, content framework or additional dependency is required.
+
+Initial copy and screenshots for Estii, StreamWolf and OpenSurf came from
+<https://dpeek.com/projects>, with the Estii story based on the existing résumé.
+Verifi Labs copy and its landing-page capture came from <https://verifi-labs.com>.
+Everstock copy was informed by the local app’s README and source, and its recipe
+gallery was captured from the local development app at `http://localhost:6001/`.
+All images are checked in locally; the page does not depend on those servers.
+
 ## Ribbon overlay
 
 The intro keeps the original DP monogram and its entrance around the paper. The
-remaining four cards use broad, smooth swooshes behind their headings. About has
-a shallow bowl, Work a rising sweep, Notes an arch, and Elsewhere a soft dip.
+remaining three cards use broad, smooth swooshes behind their headings. About has
+a shallow bowl, Work a rising sweep, and Contact a soft dip.
 `SWOOSH_PROFILES` in `swoosh.js` controls their slope, bow, peak depth and the
 position of the nearest point. All retain one continuous left-to-right pass. The strip comes
 from behind the paper around the left edge, crosses the foreground, and dives
@@ -159,10 +189,10 @@ the right edge and descends behind the sheet before feeding the next left turn.
 The resting monogram itself is unchanged. The original sticky header, card snapping and footer reveal
 remain in place.
 
-The section themes remain rose, teal, blue, amber and plum. Each card defines
+The section themes remain rose, teal, blue and plum. Each card defines
 `--section-accent`, `--ribbon-start` and `--ribbon-end` in `styles.css`; the GL strip
-and its inline SVG fallback share those ribbon colours. Headings and the featured
-project title use the normal black ink. All `.card-copy` content sits at stacking
+and its inline SVG fallback share those ribbon colours. Headings and project titles
+use the normal black ink. All `.card-copy` content sits at stacking
 level 3, above the canvas at 2; the sticky header sits at 5, above both. Text and
 links retain their ordinary HTML interaction.
 
