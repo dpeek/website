@@ -33,7 +33,7 @@ or constitute a browser/accessibility test.
 - `public/work/estii.html` — first optional project story at `/work/estii`.
 - `public/assets/work/` — locally served project screenshots.
 - `public/site-chrome.js` — shared header/footer measurements for continuous pages.
-- `public/resume.html` — standalone résumé at `/resume`, with content from the existing site.
+- `public/resume.html` — standalone resume at `/resume`, with content from the existing site.
 - `public/resume.css` — responsive reading layout and a separate A4 print layout.
 - `public/resume.js` — printer icon action, importing the shared header/footer measurements.
 - `public/assets/david-peek.jpg` — locally served portrait from the supplied media URL.
@@ -73,7 +73,7 @@ there is no nested carousel, wheel interception, or swipe library. Each card fit
 the viewport with equal space reserved for the measured header and footer. Long
 copy scrolls within its card and becomes keyboard-focusable when it overflows.
 The last card's snap position reveals the footer without a separate final scroll.
-The header links to Work and Résumé. Up/Down and
+The header links to Work and Resume. Up/Down and
 Home/End navigate cards when the main region itself has keyboard focus. Native
 links and scrolling still work without JavaScript. A normal-flow end marker
 provides a final snap target for the footer reveal; the sticky footer itself
@@ -131,25 +131,20 @@ Deploy the current working copy to <https://preview.dpeek.com> with the
 npm run deploy -- --env preview
 ```
 
-To deploy the default Worker named `dpeek` in the selected Cloudflare account:
+Deploy the production site at <https://dpeek.com> to the `dpeek-site` Worker
+using the top-level Wrangler configuration.
 
 ```sh
 npx wrangler login
-npm run deploy
+npm run deploy -- --env=""
 ```
 
-Review the default Worker name before the first deployment if the account
-already contains a Worker with that name. Connect `dpeek.com` as a custom
-domain in Cloudflare when the replacement is ready.
-
-With Workers Builds, use `npm ci` to install dependencies, no build command, and
-`npm run deploy` as the deploy command.
+With Workers Builds, install dependencies with `npm ci`, leave the build command
+empty, and use `npm run deploy -- --env=""` as the deploy command.
 
 Canonical URLs, share image URLs, and `sitemap.xml` use `https://dpeek.com`.
 The preview host sends `X-Robots-Tag: noindex` via `public/_headers`.
 `public/_redirects` maps `/projects`, `/about`, and `/contact` to their replacements.
-When the production domain serves this Worker, check the share image and
-submit the updated sitemap in Search Console.
 
 ## Growing the site
 
@@ -179,7 +174,7 @@ are continuous documents using `site-chrome.js`, rather than snapping decks.
 No router, content framework or additional dependency is required.
 
 Initial copy and screenshots for Estii, StreamWolf and OpenSurf came from
-<https://dpeek.com/projects>, with the Estii story based on the existing résumé.
+<https://dpeek.com/projects>, with the Estii story based on the existing resume.
 Verifi Labs copy and its landing-page capture came from <https://verifi-labs.com>.
 Everstock copy was informed by the local app’s README and source, and its recipe
 gallery was captured from the local development app at `http://localhost:6001/`.
