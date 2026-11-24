@@ -8,9 +8,10 @@ import { loadScenePaths, blendPaths, responsivePathMix } from './paths.js';
 import { createRouteDebug } from './route-debug.js';
 import { createSwooshPath } from './swoosh.js';
 
-const stage = document.querySelector('.ribbon-stage');
+const stage = document.querySelector('[data-ribbon-anchor]');
 const deck = document.querySelector('.card-deck');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement;
 let dispose = null;
 let loading = false;
 const ENTRANCE_DURATION = 1000;
@@ -61,8 +62,12 @@ const fragment = definitions => /* glsl */ `
   }
 `;
 
+function finishStartup() {
+  if (root.dataset.ribbonStartup === 'pending') delete root.dataset.ribbonStartup;
+}
+
 async function activate() {
-  if (!stage || !deck || motion.matches || dispose || loading) return;
+  if (!stage || !deck || motion.matches || root.dataset.ribbonStartup === 'fallback' || dispose || loading) return;
   loading = true;
   let renderer;
   let geometry;
@@ -77,7 +82,6 @@ async function activate() {
   let intersectionObserver;
   let frame = 0;
   let stopped = false;
-  let stages = [stage];
 
   const cleanup = () => {
     if (stopped) return;
@@ -86,7 +90,8 @@ async function activate() {
     events?.abort();
     resizeObserver?.disconnect();
     intersectionObserver?.disconnect();
-    stages.forEach(anchor => anchor.classList.remove('ribbon-active'));
+    deck.classList.remove('ribbon-active');
+    finishStartup();
     delete stage.dataset.ribbonProgress;
     delete stage.dataset.ribbonPhase;
     canvas?.remove();
@@ -105,7 +110,7 @@ async function activate() {
   try {
     // Importing the renderer is the only optional library load on the site.
     const { Renderer, Camera, Transform, Geometry, Program, Mesh, RenderTarget } = await import('../vendor/ogl/index.js');
-    if (motion.matches) return;
+    if (motion.matches || root.dataset.ribbonStartup === 'fallback') return;
     canvas = document.createElement('canvas');
     const attributes = { alpha: true, antialias: true, premultipliedAlpha: false, powerPreference: 'low-power' };
     const context = canvas.getContext('webgl2', attributes) || canvas.getContext('webgl', attributes);
@@ -120,9 +125,9 @@ async function activate() {
 
     const surface = document.querySelector('.page-surface');
     const cards = [...deck.querySelectorAll('[data-card]')];
-    stages = cards.map(card => card.querySelector('[data-ribbon-anchor]'));
-    const definitions = await loadScenePaths(stages);
-    if (motion.matches) { cleanup(); return; }
+    const scenes = [stage, ...cards.slice(1)];
+    const definitions = await loadScenePaths(scenes);
+    if (motion.matches || root.dataset.ribbonStartup === 'fallback') { cleanup(); return; }
 
     const ribbon = createRibbon(480);
     geometry = new Geometry(gl, {
@@ -195,29 +200,33 @@ async function activate() {
       const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockStart) || 0;
       offsets = cardOffsets(cards, scrollY, inset);
       const rect = stage.getBoundingClientRect();
-      route = measureDocumentRoute(stages.map(anchor => anchor.getBoundingClientRect()), scrollY);
+      const cardRects = cards.map(card => card.getBoundingClientRect());
+      // Generated curves share the monogram's scale and use each card's center.
+      const sceneRects = [rect, ...cardRects.slice(1).map(card => ({
+        left: card.left + (card.width - rect.width) / 2,
+        top: card.top + (card.height - rect.width) / 2,
+        width: rect.width, height: rect.width,
+      }))];
+      route = measureDocumentRoute(sceneRects, scrollY);
       const paperRect = surface.getBoundingClientRect();
       projection = createPageProjection(width, height, rect.width);
       const mix = responsivePathMix(width);
       program.uniforms.uPathMix.value = mix;
       const compiled = compileSceneRoute(route, definitions.map((definition, index) => {
-        const anchor = stages[index];
-        if (!anchor.dataset.ribbonPose) return blendPaths(definition.vertical, definition.horizontal, mix);
+        if (!scenes[index].dataset.ribbonPose) return blendPaths(definition.vertical, definition.horizontal, mix);
         const shift = scrollY - offsets[index];
-        const atRest = element => {
-          const box = element.getBoundingClientRect();
-          return { left: box.left, right: box.right, top: box.top + shift,
-            bottom: box.bottom + shift, width: box.width, height: box.height };
-        };
-        return createSwooshPath({ anchor: atRest(anchor),
+        const heading = cards[index].querySelector('h1, h2').getBoundingClientRect();
+        const anchor = sceneRects[index];
+        return createSwooshPath({ anchor: { ...anchor, top: anchor.top + shift },
           frame: route.frames[index], paper: { left: paperRect.left, right: paperRect.right },
-          heading: atRest(cards[index].querySelector('h1, h2')), card: atRest(cards[index]), viewport: { width, height },
+          heading: { left: heading.left, top: heading.top + shift, width: heading.width, height: heading.height },
+          card: cardRects[index], viewport: { width, height },
           distance: projection.distance, routeScale: route.scale, colors: definition.vertical.colors,
           variant: cards[index].id });
       }));
       route.travel = ribbon.configureRoute(compiled);
       program.uniforms.uSceneRanges.value = compiled.sceneRanges.map(range => [range.start / compiled.length, range.end / compiled.length]);
-      stages.forEach(anchor => { anchor.dataset.ribbonLayout = mix === 0 ? 'vertical' : mix === 1 ? 'horizontal' : 'blend'; });
+      stage.dataset.ribbonLayout = mix === 0 ? 'vertical' : mix === 1 ? 'horizontal' : 'blend';
       camera.position.z = projection.distance;
       camera.perspective({ fov: projection.fov, aspect: projection.aspect });
       const stageX = rect.left + rect.width / 2 - width / 2;
@@ -225,7 +234,7 @@ async function activate() {
         rearFeed: Boolean(stage.dataset.ribbonPose),
         edgeX: ((paperRect.left - width / 2) * projection.paperScale - stageX) / rect.width,
       });
-      debug.update(ribbon.track, compiled.parts, route.frames);
+      debug.update(ribbon.track, compiled.parts);
       previousPose = null;
       if (initialized && !entering) progress = scrollProgress();
       paperProgram.uniforms.uRadius.value = parseFloat(getComputedStyle(surface).borderTopLeftRadius) || 0;
@@ -236,6 +245,7 @@ async function activate() {
     function render(time) {
       frame = 0;
       if (stopped || document.hidden || !visible) return;
+      if (!initialized && root.dataset.ribbonStartup === 'fallback') { cleanup(); return; }
       try {
         const dt = Math.min(64, time - previousTime || 16);
         previousTime = time;
@@ -288,8 +298,9 @@ async function activate() {
         gl.colorMask(true, true, true, true);
         shadow.renderSurface(camera);
         renderer.render({ scene, camera, clear: false });
+        if (canvas.hidden) deck.classList.add('ribbon-active');
         canvas.hidden = false;
-        stages.forEach(anchor => anchor.classList.add('ribbon-active'));
+        finishStartup();
         stage.dataset.ribbonProgress = progress.toFixed(3);
         stage.dataset.ribbonPhase = entering ? 'entering' : 'scroll';
         debug.render(route, scrollY, width, height, projection.distance,
@@ -317,7 +328,7 @@ async function activate() {
     }, { signal });
     resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(deck);
-    stages.forEach(anchor => resizeObserver.observe(anchor));
+    resizeObserver.observe(stage);
     deck.querySelectorAll('h1, h2').forEach(heading => resizeObserver.observe(heading));
     intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -336,6 +347,7 @@ async function activate() {
     console.warn('Ribbon unavailable; showing the static SVG fallback.', error);
   } finally {
     loading = false;
+    if (!dispose) finishStartup();
   }
 }
 

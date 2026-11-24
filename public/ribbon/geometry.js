@@ -177,8 +177,7 @@ export function createRibbon(steps = 240) {
       end: (routeTrack.totalLength ?? track.length) + track.length,
       flatUntil: first?.frameMode === 'transport' ? 0 : first?.end ?? Infinity,
       upright: first?.frameMode === 'transport',
-      guides: (routeTrack.sceneRanges ?? []).filter(range => range.frameMode === 'transport')
-        .map(range => ({ start: range.start, end: range.end, at: range.frameAnchor })),
+      guides: routeTrack.frameGuides,
     });
   }
   const halfWidth = RIBBON_WIDTH / 2;

@@ -17,6 +17,7 @@ test('reduced motion leaves the static SVG fallback alone and never creates a GP
     let canvases = 0;
     globalThis.matchMedia = () => ({ matches: true, addEventListener() {} });
     globalThis.document = {
+      documentElement: { dataset: {} },
       querySelector: () => ({}),
       createElement() { canvases++; throw new Error('Unexpected canvas'); },
     };
@@ -35,6 +36,7 @@ test('unavailable WebGL exits before hiding the SVG or attaching a canvas', () =
     let hidden = false;
     globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
     globalThis.document = {
+      documentElement: { dataset: { ribbonStartup: 'pending' } },
       querySelector: () => ({
         append() { attached++; },
         classList: { add() { hidden = true; } },
@@ -50,5 +52,6 @@ test('unavailable WebGL exits before hiding the SVG or attaching a canvas', () =
     assert.deepEqual(contexts, ['webgl2', 'webgl']);
     assert.equal(attached, 0);
     assert.equal(hidden, false);
+    assert.equal(document.documentElement.dataset.ribbonStartup, undefined);
   `);
 });

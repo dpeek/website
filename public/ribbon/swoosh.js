@@ -37,17 +37,17 @@ export function createSwooshPath({ anchor, frame, paper, heading, card, viewport
   const leftY = yAt(0), rightY = yAt(1);
   const pitch = rise * 0.18;
   const points = [];
-  function edgeTurn(target, side, y0, y1, z0, z1) {
+  function edgeTurn(target, side, y0, y1, z0, z1, pointAt = local, minRadius = size * 0.12) {
     const x = side === 'left' ? paper.left : paper.right;
     const gutter = side === 'left' ? paper.left : viewport.width - paper.right;
     // A narrow gutter must not squash the XZ bend into a hairpin. Let the
     // viewport crop the outer arc on phones instead of folding its inner face.
-    const radius = Math.max(24, size * 0.12, Math.min(44, gutter * 0.65));
+    const radius = Math.max(24, minRadius, Math.min(44, gutter * 0.65));
     const direction = side === 'left' ? -1 : 1;
     for (let i = target.length ? 1 : 0; i <= 80; i++) {
       const t = i / 80, theta = t * Math.PI;
       const z = (z0 + z1) / 2 + (z0 - z1) / 2 * Math.cos(theta);
-      target.push(local(x + direction * Math.sin(theta) * radius, y0 + (y1 - y0) * ease(t), z));
+      target.push(pointAt(x + direction * Math.sin(theta) * radius, y0 + (y1 - y0) * ease(t), z));
     }
   }
   const feed = size * 0.55;
@@ -78,25 +78,33 @@ export function createSwooshPath({ anchor, frame, paper, heading, card, viewport
       const to = [(b[0] - frame.center[0]) / ratio, (b[1] - frame.center[1]) / ratio, b[2] / ratio];
       const reach = Math.min(1.0 / ratio, Math.hypot(...to.map((value, axis) => value - from[axis])) * 0.25);
       const join = [];
+      let faceAt;
       if (a[2] > PAPER_DEPTH) {
-        // The monogram ends facing down. Carry that tangent into a broad turn
-        // to the right edge before descending behind the paper, as later cards do.
+        // Compose the exit against the projected paper edge. Keep its vertical
+        // offsets relative to the stalk so it doesn't inherit the next card's Y.
         const factor = distance / (distance - from[2] * size);
-        const fromY = viewport.height / 2 - (viewport.height / 2 - center[1] + from[1] * size) * factor;
-        const exitY = fromY + Math.min(96, size * 0.4);
-        const run = Math.max(32, Math.min(120, (paper.right - paper.left) * 0.2));
-        const frontHandle = Math.min(reach, 0.25 / ratio);
+        const fromX = viewport.width / 2 + (center[0] - viewport.width / 2 + from[0] * size) * factor;
+        const exitPoint = (x, drop, z) => [local(x, 0, z)[0], from[1] - drop / size, z];
+        const exitDepth = 1.2 / ratio;
+        const exitDrop = size * 0.26;
+        const rearDrop = size * 0.08;
+        const run = (paper.right - fromX) * 0.4;
+        const frontHandle = Math.min(reach, 0.19 / ratio);
         cubic(join, from, from.map((value, axis) => value + outgoing[axis] * frontHandle),
-          local(paper.right - run, exitY, front), local(paper.right, exitY, front), 120);
-        edgeTurn(join, 'right', exitY, exitY + pitch, front, back);
-        const rear = join.at(-1);
-        cubic(join, rear, local(paper.right - run, exitY + pitch, back),
+          exitPoint(paper.right - run, exitDrop, exitDepth), exitPoint(paper.right, exitDrop, exitDepth), 120);
+        // Keep the broad face visible at the closest point, before the wrap rolls it away.
+        faceAt = join.length - 1;
+        edgeTurn(join, 'right', exitDrop, rearDrop, exitDepth, back, exitPoint, size * 0.3);
+        const rearRun = Math.min(size * 0.42, (paper.right - paper.left) * 0.16);
+        const rear = exitPoint(paper.right - rearRun, rearDrop, back);
+        join.push(rear);
+        cubic(join, rear, exitPoint(paper.right - rearRun * 2, rearDrop, back),
           to.map((value, axis) => value - incoming[axis] * reach), to, 160);
       } else {
         cubic(join, from, from.map((value, axis) => value + outgoing[axis] * reach),
           to.map((value, axis) => value - incoming[axis] * reach), to, 160);
       }
-      return join.map(point => [point[0] * ratio + frame.center[0], point[1] * ratio + frame.center[1], point[2] * ratio]);
+      return { points: join.map(point => [point[0] * ratio + frame.center[0], point[1] * ratio + frame.center[1], point[2] * ratio]), faceAt };
     },
   };
 }

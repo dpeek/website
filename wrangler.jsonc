@@ -5,5 +5,12 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
+  },
+  "env": {
+    "preview": {
+      "name": "dpeek-preview",
+      "account_id": "2b609a00c5274938a790ba00b5a9c873",
+      "routes": [{ "pattern": "preview.dpeek.com", "custom_domain": true }]
+    }
   }
 }

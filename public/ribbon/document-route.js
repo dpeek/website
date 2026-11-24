@@ -45,8 +45,11 @@ export function compileSceneRoute(layout, definitions) {
       const outgoing = unit(a.map((value, axis) => value - points.at(-2)[axis]));
       const incoming = unit(scene[1].map((value, axis) => value - b[axis]));
       const startIndex = points.length - 1;
+      let faceIndex;
       if (definitions[i].connectFrom) {
-        points.push(...definitions[i].connectFrom({ a, b, outgoing, incoming }).slice(1));
+        const connection = definitions[i].connectFrom({ a, b, outgoing, incoming });
+        points.push(...connection.points.slice(1));
+        if (connection.faceAt !== undefined) faceIndex = startIndex + connection.faceAt;
       } else {
         const distance = Math.hypot(...b.map((value, axis) => value - a[axis]));
         // Give the strip room to turn before reaching the authored tangent.
@@ -79,7 +82,7 @@ export function compileSceneRoute(layout, definitions) {
           points.push([...xy, z]);
         }
       }
-      parts.push({ kind: 'connector', index: i - 1, startIndex, endIndex: points.length - 1 });
+      parts.push({ kind: 'connector', index: i - 1, startIndex, endIndex: points.length - 1, faceIndex });
     }
     const startIndex = i ? points.length - 1 : 0;
     points.push(...(i ? scene.slice(1) : scene));
@@ -92,14 +95,20 @@ export function compileSceneRoute(layout, definitions) {
   const measured = measureTrack(points);
   const end = points.at(-1);
   const tangent = unit(end.map((value, axis) => value - points.at(-2)[axis]));
+  const frameGuides = [];
   for (const part of parts) {
     part.start = measured.distances[part.startIndex];
     part.end = measured.distances[part.endIndex];
     part.points = points.slice(part.startIndex, part.endIndex + 1);
+    if (part.faceIndex !== undefined) {
+      const at = measured.distances[part.faceIndex];
+      frameGuides.push({ start: at, end: at, at });
+    }
     if (part.frameMode === 'transport') {
       let nearest = part.startIndex;
       for (let i = part.startIndex + 1; i <= part.endIndex; i++) if (points[i][2] > points[nearest][2]) nearest = i;
       part.frameAnchor = measured.distances[nearest];
+      frameGuides.push({ start: part.start, end: part.end, at: part.frameAnchor });
     }
   }
   function poseValue(distance, value) {
@@ -113,7 +122,7 @@ export function compileSceneRoute(layout, definitions) {
     return value(ranges.at(-1));
   }
   return {
-    length: materialLength, totalLength: measured.length, parts, sceneRanges: ranges,
+    length: materialLength, totalLength: measured.length, parts, sceneRanges: ranges, frameGuides,
     travel: ranges.map(range => range.start / materialLength),
     widthAt(distance) {
       return poseValue(distance, range => range.width);

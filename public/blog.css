@@ -1,0 +1,28 @@
+html.blog-page { scroll-snap-type: none; scroll-padding: 0; }
+.blog-content {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) var(--section-space);
+}
+.blog-back { display: inline-flex; align-items: center; min-block-size: 2.75rem; margin-block-end: 1.5rem; font-size: 0.875rem; }
+.blog-content time { color: var(--color-muted); }
+.blog-posts { list-style: none; margin: 3rem 0 0; padding: 0; }
+.blog-posts li { border-block-start: 1px solid var(--color-rule); padding-block: 1.5rem; }
+.blog-posts h2, .blog-prose h2 { max-inline-size: none; font-size: 1.5rem; line-height: 1.25; }
+.blog-posts time { font-size: 0.875rem; }
+.blog-posts h2, .blog-posts p { margin-block-start: 0.5rem; }
+.blog-prose { margin-block-start: 2.5rem; font-size: 1rem; }
+.blog-prose > * + * { margin-block-start: 1rem; }
+.blog-prose h2 { margin-block-start: 2.5rem; }
+.blog-prose h3 { margin-block-start: 1.75rem; }
+.blog-prose ul { padding-inline-start: 1.25rem; }
+.blog-prose li + li { margin-block-start: 0.25rem; }
+.blog-prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--surface-radius);
+  background: var(--color-footer);
+  font-size: 0.875rem;
+}
+.blog-prose :not(pre) > code { padding: 0.12em 0.25em; background: var(--color-footer); overflow-wrap: anywhere; }

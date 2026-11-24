@@ -68,20 +68,20 @@ function loadPath(url) {
   return cache.get(url);
 }
 
-export function loadScenePaths(stages) {
-  return Promise.all(stages.map(async stage => {
-    if (stage.dataset.ribbonPose) {
-      const style = getComputedStyle(stage);
+export function loadScenePaths(scenes) {
+  return Promise.all(scenes.map(async scene => {
+    if (scene.dataset.ribbonPose) {
+      const style = getComputedStyle(scene);
       const colors = parsePathColors(JSON.stringify([
         { at: 0, color: style.getPropertyValue('--ribbon-start').trim() },
         { at: 1, color: style.getPropertyValue('--ribbon-end').trim() },
       ]));
       return { vertical: { colors }, horizontal: { colors } };
     }
-    const base = stage.dataset.ribbonPath;
+    const base = scene.dataset.ribbonPath;
     const [vertical, horizontal] = await Promise.all([
-      loadPath(stage.dataset.ribbonPathVertical || base),
-      loadPath(stage.dataset.ribbonPathHorizontal || base),
+      loadPath(scene.dataset.ribbonPathVertical || base),
+      loadPath(scene.dataset.ribbonPathHorizontal || base),
     ]);
     return { vertical, horizontal };
   }));

@@ -97,8 +97,8 @@ test('section profiles have distinct curves and depth, with the same safe edge t
   }
 });
 
-test('the monogram stays intact and its scroll exit crosses the paper only beyond the right edge', () => {
-  for (const width of [375, 1487]) {
+test('the monogram exit swells, wraps outside the right edge, then runs flat behind the paper', () => {
+  for (const width of [375, 768, 1487]) {
     const context = fixture(width);
     const frames = [{ center: [0, 0], scale: 1 }, { center: [0, -3], scale: 1 }];
     const logo = sampleMonogram(960);
@@ -107,12 +107,25 @@ test('the monogram stays intact and its scroll exit crosses the paper only beyon
     const intro = route.parts[0];
     assert.deepEqual(intro.points, logo.points);
     const join = route.parts.find(p => p.kind === 'connector');
+    const peak = Math.max(...join.points.map(point => point[2]));
+    assert.ok(context.distance / (context.distance - peak * context.routeScale) > 1.35);
     const changes = crossings(join.points);
     assert.equal(changes.length, 1);
     const inNextFrame = changes[0].map((v, axis) => v - (frames[1].center[axis] ?? 0));
-    assert.ok(projected(context, inNextFrame)[0] > context.paper.right);
+    assert.ok(projected(context, inNextFrame)[0] > context.paper.right + context.anchor.width * 0.15);
+    const behind = join.points.findIndex(point => Math.abs(point[2] - swoosh.points[0][2]) < 1e-10);
+    const [edge, rear, descent] = join.points.slice(behind, behind + 3);
+    assert.ok(edge[0] - rear[0] > 0.25);
+    assert.equal(edge[1], rear[1]);
+    assert.ok(Math.abs(edge[2] - rear[2]) < 1e-10);
+    assert.ok(descent[1] < rear[1]);
     const ribbon = createRibbon(480);
     ribbon.configureRoute(route);
+    const { at } = route.frameGuides[0];
+    const offset = at - route.length / 2;
+    ribbon.update(offset / route.length);
+    const ring = 6 + Math.round((at - offset) / (route.length * ribbon.span) * 480);
+    assert.ok(ribbon.normal[(ring * 16 + 3) * 3 + 2] > 0.98, 'The closest part should face the camera');
     for (let i = 0; i <= 30; i++) {
       ribbon.update(route.travel[1] * i / 30);
       assert.ok(ribbon.position.every(Number.isFinite));

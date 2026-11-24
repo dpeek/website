@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en-AU" class="blog-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="What if your schema gave you a local-first, synchronising data store and CRUD UI for free? Low-code for coders.">
+    <title>The schema is the app — David Peek</title>
+    <link rel="canonical" href="https://dpeek.com/blog/the-schema-is-the-app">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="David Peek">
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:title" content="The schema is the app — David Peek">
+    <meta property="og:description" content="What if your schema gave you a local-first, synchronising data store and CRUD UI for free? Low-code for coders.">
+    <meta property="og:url" content="https://dpeek.com/blog/the-schema-is-the-app">
+    <meta property="og:image" content="https://dpeek.com/assets/social-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="David Peek, “I build the whole thing.” and the pink, red, and gold DP monogram.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dpeekdotcom">
+    <meta name="twitter:image:alt" content="David Peek, “I build the whole thing.” and the pink, red, and gold DP monogram.">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script type="module" src="/site-chrome.js"></script>
+  </head>
+  <body>
+    <div class="page-surface">
+      <header class="site-header">
+        <div class="site-header-inner container">
+          <a class="identity" href="/" aria-label="David Peek — home">David Peek</a>
+          <nav aria-label="Main navigation">
+            <a href="/work">Work</a>
+            <a href="/resume">Résumé</a>
+          </nav>
+        </div>
+      </header>
+      <main id="main" class="blog-content">
+        <a class="blog-back" href="/blog">← All posts</a>
+        <article>
+          <header>
+            <p class="eyebrow"><time datetime="2026-05-13">13 May 2026</time></p>
+            <h1>The schema is the app</h1>
+          </header>
+          <div class="blog-prose">
+            <p>In the first post I described the idea: Formless is a schema-as-data app runtime.</p>
+
+            <p>This post is the slower version. What does that actually mean? What goes in the schema? What does the runtime do with it? And which layers of normal app boilerplate disappear when the schema carries more intent?</p>
+
+            <h2>1. Start with an entity</h2>
+
+            <p>Most apps start with a model.</p>
+
+            <p>In a conventional stack, the same concept gets described several times:</p>
+
+            <ul>
+              <li>database table</li>
+              <li>ORM model</li>
+              <li>validation schema</li>
+              <li>API request/response types</li>
+              <li>form fields</li>
+              <li>labels and help text</li>
+              <li>client-side state shape</li>
+              <li>display formatting</li>
+            </ul>
+
+            <p>In Formless, the entity starts as runtime data:</p>
+
+            <pre><code>{
+  "entities": {
+    "task": {
+      "label": "Task",
+      "fields": {
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "required": true
+        },
+        "done": {
+          "type": "boolean",
+          "label": "Done",
+          "default": false
+        },
+        "dueDate": {
+          "type": "date",
+          "label": "Due date"
+        }
+      },
+      "operations": {
+        "create": {
+          "label": "Create Task",
+          "kind": "create",
+          "scope": "collection",
+          "input": {
+            "fields": {
+              "title": { "field": "title" },
+              "done": { "field": "done" },
+              "dueDate": { "field": "dueDate" }
+            }
+          },
+          "effect": { "type": "createRecord" },
+          "output": { "type": "create" },
+          "idempotency": { "required": true },
+          "audit": { "input": "summary" }
+        },
+        "update": {
+          "label": "Update Task",
+          "kind": "update",
+          "scope": "record",
+          "input": {
+            "fields": {
+              "title": { "field": "title" },
+              "done": { "field": "done" },
+              "dueDate": { "field": "dueDate" }
+            }
+          },
+          "effect": { "type": "patchRecord" },
+          "output": { "type": "update" },
+          "idempotency": { "required": true },
+          "audit": { "input": "summary" }
+        }
+      }
+    }
+  }
+}</code></pre>
+
+            <p>That is already more than a database shape. It describes storage-facing fields, validation, editor defaults, display labels, and operation policy.</p>
+
+            <h2>2. Add queries</h2>
+
+            <p>A model is not enough. Apps need useful subsets of data.</p>
+
+            <pre><code>{
+  "queries": {
+    "taskActive": {
+      "entity": "task",
+      "where": {
+        "field": "done",
+        "equals": false
+      }
+    },
+    "taskCompleted": {
+      "entity": "task",
+      "where": {
+        "field": "done",
+        "equals": true
+      }
+    }
+  }
+}</code></pre>
+
+            <p>In a typical app, this logic might appear in an API route, a SQL query, a React selector, and a tab count calculation.</p>
+
+            <p>In Formless, it is named once. The runtime can use it for generated UI, local projections, and sync-safe display.</p>
+
+            <h2>3. Add views</h2>
+
+            <p>Queries say what records exist. Views say how people interact with them.</p>
+
+            <pre><code>{
+  "views": {
+    "taskCreate": {
+      "type": "create",
+      "entity": "task",
+      "fields": {
+        "title": {},
+        "dueDate": {}
+      }
+    },
+    "taskHome": {
+      "type": "collection",
+      "entity": "task",
+      "groups": [
+        {
+          "label": "Active",
+          "query": "taskActive",
+          "createView": "taskCreate"
+        },
+        {
+          "label": "Completed",
+          "query": "taskCompleted"
+        }
+      ]
+    }
+  }
+}</code></pre>
+
+            <p>This is where the schema starts to feel like an app description rather than a data description.</p>
+
+            <p>The runtime now knows:</p>
+
+            <ul>
+              <li>which records are visible</li>
+              <li>how they are grouped</li>
+              <li>which create form belongs to the collection</li>
+              <li>which fields should appear when creating records</li>
+              <li>which operations are available</li>
+            </ul>
+
+            <h2>4. Add a screen</h2>
+
+            <p>A screen turns views into routes and workspaces.</p>
+
+            <pre><code>{
+  "screens": {
+    "taskHome": {
+      "type": "workspace",
+      "navigation": {
+        "primary": true,
+        "label": "Tasks"
+      },
+      "layout": {
+        "type": "stack",
+        "sections": [
+          {
+            "id": "tasks",
+            "type": "collection",
+            "view": "taskHome"
+          }
+        ]
+      }
+    }
+  }
+}</code></pre>
+
+            <p>At this point the schema can generate a usable app surface.</p>
+
+            <p>Not a mockup. A real route. Real records. Real create and patch flows. Local browser state. Authority-backed writes.</p>
+
+            <h2>5. The runtime takes over the boring parts</h2>
+
+            <p>The payoff is not that JSON is magically better than code. The payoff is that runtime code can become generic.</p>
+
+            <p>A normal stack often needs bespoke code for:</p>
+
+            <ul>
+              <li>DB schema</li>
+              <li>ORM model</li>
+              <li>API create route</li>
+              <li>API patch route</li>
+              <li>API validation</li>
+              <li>request/response types</li>
+              <li>React query/cache wiring</li>
+              <li>form components</li>
+              <li>field labels</li>
+              <li>field validation messages</li>
+              <li>list filters</li>
+              <li>empty states</li>
+              <li>optimistic local updates</li>
+              <li>sync merge behavior</li>
+            </ul>
+
+            <p>Formless tries to move the repeatable parts into the runtime.</p>
+
+            <p>The schema says:</p>
+
+            <ul>
+              <li>what exists</li>
+              <li>what fields mean</li>
+              <li>what can be edited</li>
+              <li>what queries matter</li>
+              <li>what views should exist</li>
+              <li>what screens compose those views</li>
+              <li>what operations are valid</li>
+            </ul>
+
+            <p>The runtime handles:</p>
+
+            <ul>
+              <li>parsing the schema</li>
+              <li>validating writes</li>
+              <li>storing flat records</li>
+              <li>syncing browser replicas</li>
+              <li>generating editors</li>
+              <li>rendering collections</li>
+              <li>executing generic create and update operations</li>
+              <li>dispatching command operations through named handlers</li>
+            </ul>
+
+            <h2>6. Where this sits in the ecosystem</h2>
+
+            <p>Formless overlaps with a few familiar layers, but it is not exactly any of them.</p>
+
+            <h3>Compared to an ORM</h3>
+
+            <p>An ORM maps code objects to storage.</p>
+
+            <p>Formless starts higher up. It describes the app model and interaction surface. Storage is one consumer of the schema, not the whole point.</p>
+
+            <h3>Compared to validation libraries</h3>
+
+            <p>Validation libraries answer: "is this input allowed?"</p>
+
+            <p>Formless wants the same field definition to also answer: "how should this be edited, displayed, labeled, defaulted, queried, and patched?"</p>
+
+            <h3>Compared to generated admin tools</h3>
+
+            <p>Admin generators usually introspect a database and give you CRUD.</p>
+
+            <p>Formless makes the authoring surface explicit in schema data: views, screens, relationships, read models, and operations are part of the app definition.</p>
+
+            <h3>Compared to sync frameworks</h3>
+
+            <p>Sync frameworks move data around.</p>
+
+            <p>Formless still needs sync, but the schema gives sync more context: records are keyed by schema app, operations are generic, read models are display-only, and the authority owns invariants.</p>
+
+            <h3>Compared to local state libraries</h3>
+
+            <p>Local state libraries help the UI remember things.</p>
+
+            <p>Formless uses a browser replica as part of the runtime. The app state is not hand-modeled per screen; it is projected from schema, records, queries, and selected context.</p>
+
+            <h2>7. Why this matters for agents</h2>
+
+            <p>This is the agentic-world bit.</p>
+
+            <p>Agents work better when the app exposes a structured map of itself.</p>
+
+            <p>A schema can tell an agent:</p>
+
+            <ul>
+              <li>these are the entities</li>
+              <li>these fields are editable</li>
+              <li>these fields are required</li>
+              <li>these relationships matter</li>
+              <li>these views are user-facing</li>
+              <li>these operations are valid commands</li>
+              <li>these values are computed, not stored</li>
+            </ul>
+
+            <p>That is much better than asking an agent to infer product rules from scattered UI components, ORM models, route handlers, and validation helpers.</p>
+
+            <p>The schema becomes an interface. Not just for rendering UI, but for understanding and safely changing the app.</p>
+
+            <h2>8. The honest boundary</h2>
+
+            <p>Formless does not remove all code.</p>
+
+            <p>The current Site app still has a public renderer. The authority still owns invariants. Command operations still need runtime handlers. Complex product behavior still deserves real code.</p>
+
+            <p>The goal is narrower and more useful:</p>
+
+            <ul>
+              <li>ordinary app structure should be data</li>
+              <li>specific domain behaviour should be code</li>
+              <li>the runtime should know the difference</li>
+            </ul>
+          </div>
+        </article>
+      </main>
+    </div>
+    <footer class="site-footer container">
+      <p>Made with ✨ by David Peek in Sydney</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/blog">Blog</a>
+        <a href="https://github.com/dpeek">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/dpeekdotcom">X <span aria-hidden="true">↗</span></a>
+        <a href="https://bsky.app/profile/dpeek.com">Bluesky <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/dpeekdotcom/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>

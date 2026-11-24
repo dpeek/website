@@ -48,14 +48,19 @@ html.resume-page { scroll-snap-type: none; scroll-padding: 0; }
   .resume-page .site-header nav { gap: 0.75rem; font-size: 0.875rem; }
 }
 
-@page { size: A4; margin: 12mm 15mm; }
+@page { size: A4; margin: 0; }
 @media print {
   html.resume-page { background: #fff; color: #111; overflow: visible; }
   .resume-page body { inline-size: auto; margin: 0; font-size: 9.5pt; isolation: auto; }
   .resume-page .page-surface { background: #fff; border: 0; border-radius: 0; box-shadow: none; min-block-size: 0; }
   .resume-page .page-surface::after, .resume-page .site-header, .resume-page .site-footer, .screen-label { display: none; }
   .print-label { display: inline; }
-  .resume { max-inline-size: none; padding: 0; font-size: 9.25pt; line-height: 1.28; }
+  /* Keep the insets on every page even when the print dialog uses no margins. */
+  .resume {
+    max-inline-size: none; padding: 12mm 15mm; font-size: 9.25pt; line-height: 1.28;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
   .resume-hero { display: block; position: relative; min-block-size: 23mm; margin-block-end: 4mm; break-inside: avoid; }
   .resume-hero > div { margin-inline-end: 30mm; }
   .resume-contact .resume-print-action { display: none; }

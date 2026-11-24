@@ -92,13 +92,14 @@ window.addEventListener('load', () => requestAnimationFrame(() => {
 document.fonts.ready.then(measure);
 
 const debugToggle = document.querySelector('[data-ribbon-debug-toggle]');
-function updateDebugToggle() {
-  const enabled = document.documentElement.dataset.ribbonDebug === 'true';
-  debugToggle.setAttribute('aria-pressed', String(enabled));
-  debugToggle.textContent = `Guides: ${enabled ? 'on' : 'off'}`;
-  window.dispatchEvent(new Event('ribbondebugchange'));
-}
-if (debugToggle) {
+if (debugToggle && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+  function updateDebugToggle() {
+    const enabled = document.documentElement.dataset.ribbonDebug === 'true';
+    debugToggle.setAttribute('aria-pressed', String(enabled));
+    debugToggle.textContent = `Guides: ${enabled ? 'on' : 'off'}`;
+    window.dispatchEvent(new Event('ribbondebugchange'));
+  }
+
   debugToggle.hidden = false;
   debugToggle.addEventListener('click', () => {
     document.documentElement.dataset.ribbonDebug = document.documentElement.dataset.ribbonDebug === 'true' ? 'false' : 'true';

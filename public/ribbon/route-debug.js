@@ -11,10 +11,9 @@ export function createRouteDebug(parent) {
   svg.setAttribute('aria-hidden', 'true');
   parent.append(svg);
   let paths = [];
-  let markers = [];
 
   return {
-    update(track, parts, frames) {
+    update(track, parts) {
       svg.replaceChildren();
       const entrance = { kind: 'entrance', points: Array.from({ length: 161 }, (_, i) =>
         track.sample(track.entryStart * (1 - i / 160))) };
@@ -29,14 +28,6 @@ export function createRouteDebug(parent) {
         const points = part.points.filter((_, i) => i % stride === 0 || i === part.points.length - 1);
         return { path, points };
       });
-      markers = frames.map((frame, i) => {
-        const circle = document.createElementNS(ns, 'circle');
-        circle.setAttribute('class', 'anchor-guide');
-        circle.setAttribute('r', '3');
-        circle.dataset.anchor = String(i + 1);
-        svg.append(circle);
-        return { circle, point: [...frame.center, 0] };
-      });
     },
     render(route, scrollTop, width, height, distance, headerBottom, paperBottom) {
       if (document.documentElement.dataset.ribbonDebug !== 'true') return;
@@ -47,11 +38,6 @@ export function createRouteDebug(parent) {
           const [x, y] = projectRoutePoint(point, route, scrollTop, width, height, distance);
           return `${i ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`;
         }).join(' '));
-      }
-      for (const { circle, point } of markers) {
-        const [x, y] = projectRoutePoint(point, route, scrollTop, width, height, distance);
-        circle.setAttribute('cx', x);
-        circle.setAttribute('cy', y);
       }
     },
     remove() { svg.remove(); },

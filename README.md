@@ -39,7 +39,10 @@ or constitute a browser/accessibility test.
 - `public/assets/david-peek.jpg` — locally served portrait from the supplied media URL.
 - `public/deck.js` — vertical card navigation, active section links, and measured header/footer clearance.
 - `public/deck-position.js` — shared snap-position measurement and continuous scene progress.
-- `public/assets/monogram.png` — supplied DP monogram, used unchanged as the favicon.
+- `public/assets/monogram.png` — supplied raster DP monogram.
+- `public/favicon.svg`, `public/favicon.ico`, and `public/apple-touch-icon.png` — square browser and home-screen icons derived from the DP mark.
+- `public/assets/social-card.jpg` — shared 1200 × 630 Open Graph image.
+- `public/blog.html`, `public/blog/`, and `public/blog.css` — the existing blog index and articles in the site's reading layout.
 - `public/assets/paper-grain.svg` — repeating procedural grain shared by the paper surface and background.
 - `public/assets/dp-source.svg` — the supplied original SVG, preserved as the geometry reference.
 - `public/assets/monogram-rest.svg` — portable SVG fallback using those curves and simpler gradients.
@@ -94,20 +97,15 @@ spacer is needed. Keyboard focus returns it to normal flow so covered links can
 be scrolled into view.
 
 The header sticks to the top of the viewport within the paper surface. A CSS
-scroll animation squares its top corners as it reaches the viewport edge. The
-bottom corners shrink with the remaining gap to the viewport sides, becoming
-square when the mobile background reaches full width and staying at `4px` on
-larger screens. A separate CSS
-scroll timeline expands a decorative background layer over the first `3rem` of
-scrolling after it sticks, alongside its shadow. A fluid `clamp()` sets the final
-width: edge to edge on small screens, tapering smoothly to `102%` of the paper
-width on larger screens, with no width breakpoint. The logo, text, and navigation
-retain their original size and alignment; only the background grows.
-Horizontal overflow is clipped at the root
-to accommodate classic scrollbars. Reduced-motion preferences disable the
-expansion. Browsers without scroll-driven animation support keep the sticky
-header without the expansion or shadow. Anchor navigation reserves space above
-sections for the header.
+scroll animation squares its top corners as it reaches the viewport edge. Over
+the next `3rem` of scrolling, the background expands, the lower corner radii grow
+from zero to match the overhang on each side, and a subtle gradient fades in
+along the bottom edge. A fluid `clamp()` takes the background edge to edge on
+small screens and tapers to a `1%` overhang per side on larger screens. The logo,
+text, and navigation keep their original size and alignment. Horizontal overflow
+is clipped at the root to accommodate classic scrollbars. Reduced-motion
+preferences disable the expansion. Anchor navigation reserves space above
+sections for the sticky header.
 
 ## Fonts
 
@@ -126,19 +124,32 @@ the top of `public/styles.css` to switch families; there is no font package to i
 
 ## Deployment
 
+Deploy the current working copy to <https://preview.dpeek.com> with the
+`preview` environment. It uses a dedicated Worker named `dpeek-preview`.
+
+```sh
+npm run deploy -- --env preview
+```
+
+To deploy the default Worker named `dpeek` in the selected Cloudflare account:
+
 ```sh
 npx wrangler login
 npm run deploy
 ```
 
-Deploys the static files to a Worker named `dpeek` in the selected Cloudflare
-account. Review that name before the first deployment if the account already
-contains a Worker with that name. Connect `dpeek.com` as a custom domain in
-Cloudflare when the replacement is ready; this scaffold does not change the live
-site or configure DNS.
+Review the default Worker name before the first deployment if the account
+already contains a Worker with that name. Connect `dpeek.com` as a custom
+domain in Cloudflare when the replacement is ready.
 
 With Workers Builds, use `npm ci` to install dependencies, no build command, and
 `npm run deploy` as the deploy command.
+
+Canonical URLs, share image URLs, and `sitemap.xml` use `https://dpeek.com`.
+The preview host sends `X-Robots-Tag: noindex` via `public/_headers`.
+`public/_redirects` maps `/projects`, `/about`, and `/contact` to their replacements.
+When the production domain serves this Worker, check the share image and
+submit the updated sitemap in Search Console.
 
 ## Growing the site
 
@@ -232,9 +243,8 @@ simulation.
 
 ### Authoring and debugging
 
-Guides start hidden for the design preview. The **Guides** button toggles them
-without changing layout or animation; set `data-ribbon-debug="true"` on `<html>`
-to show them by default. Teal squares/dots
+The **Guides** button appears on the local development site. It toggles the
+guides without changing layout or animation. Teal squares and dots
 mark the document anchors, teal paths show resting poses, and purple dashed paths
 show the entrance and connections, including concealed sections. The projected
 SVG uses the same camera as the GL ribbon. Guides are excluded from pointer input

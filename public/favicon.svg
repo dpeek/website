@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2.5 40 40" fill="none">
+  <defs>
+    <linearGradient id="pink" x1="4" y1="2" x2="10" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ce1f7c"/><stop offset="1" stop-color="#d9194e"/>
+    </linearGradient>
+    <linearGradient id="red" x1="7" y1="12" x2="7" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#951717"/><stop offset="1" stop-color="#e31428"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="25" y1="12" x2="20" y2="33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6e0001"/><stop offset="0.6" stop-color="#e97703"/><stop offset="1" stop-color="#f59608"/>
+    </linearGradient>
+  </defs>
+  <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24.6 12.5C28.1005 12.5 30.6 15.4999 30.6 18.5C30.6 21.5001 28.1005 24.5 24.6 24.5H23.1C21.167003 24.5 19.6 26.067003 19.6 28V32.5" stroke="url(#gold)"/>
+    <path d="M7.6 12.5H24.6" stroke="#851206"/>
+    <path d="M3.6 2.5C12.1005 2.5 15.6 7.99976 15.6 12.5C15.6 17.0002 14.1 22.5 7.6 22.5" stroke="url(#pink)"/>
+    <path d="M7.6 12.5C4.68292 12.5 2.6 14.9999 2.6 17.5C2.6 20.0001 4.68292 22.5 7.6 22.5" stroke="url(#red)"/>
+  </g>
+</svg>
