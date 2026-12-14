@@ -26,11 +26,16 @@ export const paperFragment = /* glsl */ `
 
 export function createPaperGeometry() {
   return {
-    position: { size: 3, data: new Float32Array([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0]) },
+    position: {
+      size: 3,
+      data: new Float32Array([
+        -0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0,
+      ]),
+    },
     index: { data: new Uint16Array([0, 1, 2, 0, 2, 3]) },
   };
 }
-import { PAPER_DEPTH } from './geometry.js';
+import { PAPER_DEPTH } from "./geometry.js";
 
 // At Z=0 one world unit is one CSS pixel. A camera four ribbon widths away
 // gives the rear feed about 8% foreshortening, consistently across screen sizes.
@@ -38,11 +43,10 @@ export function createPageProjection(width, height, ribbonWidth) {
   const distance = ribbonWidth * 4;
   return {
     distance,
-    fov: 2 * Math.atan(height / (2 * distance)) * 180 / Math.PI,
+    fov: (2 * Math.atan(height / (2 * distance)) * 180) / Math.PI,
     aspect: width / height,
     // Unproject the DOM paper onto its deeper plane so its silhouette stays
     // pixel-aligned instead of shrinking toward the viewport's center.
     paperScale: (distance - PAPER_DEPTH * ribbonWidth) / distance,
   };
 }
-

@@ -1,5 +1,5 @@
-import { PAPER_DEPTH } from './geometry.js';
-import { paperVertex } from './paper.js';
+import { PAPER_DEPTH } from "./geometry.js";
+import { paperVertex } from "./paper.js";
 
 const maskVertex = /* glsl */ `
   attribute vec3 position;
@@ -71,38 +71,89 @@ const surfaceFragment = /* glsl */ `
   }
 `;
 
-export function createRibbonShadow({ gl, renderer, Geometry, Program, Mesh, RenderTarget, ribbonGeometry, paper }) {
-  const targets = [0, 1].map(() => new RenderTarget(gl, { width: 1, height: 1, depth: false }));
+export function createRibbonShadow({
+  gl,
+  renderer,
+  Geometry,
+  Program,
+  Mesh,
+  RenderTarget,
+  ribbonGeometry,
+  paper,
+}) {
+  const targets = [0, 1].map(
+    () => new RenderTarget(gl, { width: 1, height: 1, depth: false }),
+  );
   const maskProgram = new Program(gl, {
-    vertex: maskVertex, fragment: maskFragment, cullFace: null, depthTest: false, depthWrite: false,
+    vertex: maskVertex,
+    fragment: maskFragment,
+    cullFace: null,
+    depthTest: false,
+    depthWrite: false,
     uniforms: {
-      uPaperDepth: { value: PAPER_DEPTH }, uPaperViewZ: { value: -1 }, uCameraDistance: { value: 1 },
+      uPaperDepth: { value: PAPER_DEPTH },
+      uPaperViewZ: { value: -1 },
+      uCameraDistance: { value: 1 },
     },
   });
-  const mask = new Mesh(gl, { geometry: ribbonGeometry, program: maskProgram, frustumCulled: false });
+  const mask = new Mesh(gl, {
+    geometry: ribbonGeometry,
+    program: maskProgram,
+    frustumCulled: false,
+  });
   const blurGeometry = new Geometry(gl, {
-    position: { size: 3, data: new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]) },
+    position: {
+      size: 3,
+      data: new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]),
+    },
   });
   const blurProgram = new Program(gl, {
-    vertex: blurVertex, fragment: blurFragment, depthTest: false, depthWrite: false,
-    uniforms: { uTexture: { value: targets[0].texture }, uDirection: { value: [0, 0] } },
+    vertex: blurVertex,
+    fragment: blurFragment,
+    depthTest: false,
+    depthWrite: false,
+    uniforms: {
+      uTexture: { value: targets[0].texture },
+      uDirection: { value: [0, 0] },
+    },
   });
-  const blur = new Mesh(gl, { geometry: blurGeometry, program: blurProgram, frustumCulled: false });
+  const blur = new Mesh(gl, {
+    geometry: blurGeometry,
+    program: blurProgram,
+    frustumCulled: false,
+  });
   // This pass is clipped to the paper and drawn before the ribbon; skipping
   // depth testing also avoids precision conflicts with the coplanar proxy.
   const surfaceProgram = new Program(gl, {
-    vertex: paperVertex, fragment: surfaceFragment, cullFace: null, transparent: true, depthTest: false, depthWrite: false,
+    vertex: paperVertex,
+    fragment: surfaceFragment,
+    cullFace: null,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
     uniforms: {
-      uSize: paper.program.uniforms.uSize, uRadius: paper.program.uniforms.uRadius,
-      uShadow: { value: targets[0].texture }, uResolution: { value: [1, 1] },
+      uSize: paper.program.uniforms.uSize,
+      uRadius: paper.program.uniforms.uRadius,
+      uShadow: { value: targets[0].texture },
+      uResolution: { value: [1, 1] },
     },
   });
   // Preserve coverage when compositing onto the transparent canvas.
-  surfaceProgram.setBlendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  const surface = new Mesh(gl, { geometry: paper.geometry, program: surfaceProgram, frustumCulled: false });
+  surfaceProgram.setBlendFunc(
+    gl.SRC_ALPHA,
+    gl.ONE_MINUS_SRC_ALPHA,
+    gl.ONE,
+    gl.ONE_MINUS_SRC_ALPHA,
+  );
+  const surface = new Mesh(gl, {
+    geometry: paper.geometry,
+    program: surfaceProgram,
+    frustumCulled: false,
+  });
   const programs = [maskProgram, blurProgram, surfaceProgram];
   for (const program of programs) {
-    if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) throw new Error('Ribbon shadow shader did not link.');
+    if (!gl.getProgramParameter(program.program, gl.LINK_STATUS))
+      throw new Error("Ribbon shadow shader did not link.");
   }
   let viewportWidth = 1;
   let viewportHeight = 1;
@@ -116,19 +167,28 @@ export function createRibbonShadow({ gl, renderer, Geometry, Program, Mesh, Rend
       // Half CSS resolution is enough for a soft mask; cap each target at 0.5MP.
       const density = Math.min(0.5, Math.sqrt(500_000 / (width * height)));
       for (const target of targets) {
-        target.setSize(Math.max(1, Math.round(width * density)), Math.max(1, Math.round(height * density)));
+        target.setSize(
+          Math.max(1, Math.round(width * density)),
+          Math.max(1, Math.round(height * density)),
+        );
         renderer.bindFramebuffer(target);
-        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
-          throw new Error('Ribbon shadow framebuffer is unavailable.');
+        if (
+          gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE
+        ) {
+          throw new Error("Ribbon shadow framebuffer is unavailable.");
         }
       }
       renderer.bindFramebuffer();
-      surfaceProgram.uniforms.uResolution.value = [gl.canvas.width, gl.canvas.height];
+      surfaceProgram.uniforms.uResolution.value = [
+        gl.canvas.width,
+        gl.canvas.height,
+      ];
     },
     renderMask(mesh, camera) {
       mask.position.copy(mesh.position);
       mask.scale.copy(mesh.scale);
-      maskProgram.uniforms.uPaperViewZ.value = PAPER_DEPTH * mesh.scale.z - camera.position.z;
+      maskProgram.uniforms.uPaperViewZ.value =
+        PAPER_DEPTH * mesh.scale.z - camera.position.z;
       maskProgram.uniforms.uCameraDistance.value = camera.position.z;
       renderer.render({ scene: mask, camera, target: targets[0], clear: true });
       blurProgram.uniforms.uTexture.value = targets[0].texture;
@@ -147,7 +207,8 @@ export function createRibbonShadow({ gl, renderer, Geometry, Program, Mesh, Rend
       blurGeometry.remove();
       for (const program of programs) program.remove();
       for (const target of targets) {
-        for (const texture of target.textures) gl.deleteTexture(texture.texture);
+        for (const texture of target.textures)
+          gl.deleteTexture(texture.texture);
         gl.deleteFramebuffer(target.buffer);
       }
     },

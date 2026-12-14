@@ -1,5 +1,5 @@
-import './site-chrome.js';
+import "./site-chrome.js";
 
-const printButton = document.querySelector('[data-print-resume]');
+const printButton = document.querySelector("[data-print-resume]");
 printButton.hidden = false;
-printButton.addEventListener('click', () => window.print());
+printButton.addEventListener("click", () => window.print());

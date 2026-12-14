@@ -2,10 +2,21 @@
 export function parsePathDepth(source, size) {
   if (!source?.trim()) return null;
   const stops = JSON.parse(source);
-  if (!Array.isArray(stops) || stops.length < 2 || stops[0]?.at !== 0 || stops.at(-1)?.at !== 1
-    || !stops.every((stop, i) => Number.isFinite(stop?.at) && Number.isFinite(stop.z)
-      && stop.at >= 0 && stop.at <= 1 && (!i || stop.at > stops[i - 1].at))) {
-    throw new Error('Ribbon depth needs ordered finite stops from 0 to 1.');
+  if (
+    !Array.isArray(stops) ||
+    stops.length < 2 ||
+    stops[0]?.at !== 0 ||
+    stops.at(-1)?.at !== 1 ||
+    !stops.every(
+      (stop, i) =>
+        Number.isFinite(stop?.at) &&
+        Number.isFinite(stop.z) &&
+        stop.at >= 0 &&
+        stop.at <= 1 &&
+        (!i || stop.at > stops[i - 1].at),
+    )
+  ) {
+    throw new Error("Ribbon depth needs ordered finite stops from 0 to 1.");
   }
   return stops.map(({ at, z }) => ({ at, z: z / size }));
 }
