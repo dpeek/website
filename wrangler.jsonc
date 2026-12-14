@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dpeek-site",
+  "main": "./media-worker.js",
   "account_id": "2b609a00c5274938a790ba00b5a9c873",
   "compatibility_date": "2026-11-09",
   "workers_dev": false,
@@ -8,6 +9,8 @@
   "routes": [{ "pattern": "dpeek.com", "custom_domain": true }],
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/work/streamwolf-netflix.mp4"],
     "not_found_handling": "404-page"
   },
   "env": {

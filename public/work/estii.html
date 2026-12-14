@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Building an offline-first, real-time estimation platform for service providers.">
-    <title>Estii — David Peek</title>
+    <meta name="description" content="How a two-person team built Estii on Cloudflare, with a custom sync engine, distributed forecasting and infrastructure costs that track usage.">
+    <title>Building Estii on Cloudflare — David Peek</title>
     <link rel="canonical" href="https://dpeek.com/work/estii">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="David Peek">
     <meta property="og:locale" content="en_AU">
-    <meta property="og:title" content="Estii — David Peek">
-    <meta property="og:description" content="Building an offline-first, real-time estimation platform for service providers.">
+    <meta property="og:title" content="Building Estii on Cloudflare — David Peek">
+    <meta property="og:description" content="How a two-person team built Estii on Cloudflare, with a custom sync engine, distributed forecasting and infrastructure costs that track usage.">
     <meta property="og:url" content="https://dpeek.com/work/estii">
     <meta property="og:image" content="https://dpeek.com/assets/social-card.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -45,32 +45,32 @@
         <article>
           <header>
             <p class="eyebrow">Estii · Co-founder &amp; CTO · 2021 — Present</p>
-            <h1>Making complex estimates feel simple.</h1>
-            <p class="lead">A collaborative platform that connects scope, pricing, scheduling and forecasting, replacing spreadsheet-based workflows with a structured, real-time system.</p>
-            <div class="work-actions"><a href="https://estii.com">Visit estii.com <span aria-hidden="true">↗</span></a></div>
+            <h1>Building Estii on Cloudflare.</h1>
+            <p class="lead">Estii gives service providers a shared commercial model that people and agents can edit in real time, from scoping a deal to forecasting delivery. The app, API and marketing site all run on Cloudflare Workers.</p>
+            <div class="work-actions"><a href="https://estii.com"><span class="work-action-label">Visit estii.com</span> <span aria-hidden="true">↗</span></a></div>
           </header>
           <figure class="work-media">
             <img src="/assets/work/estii.png" alt="Estii pipeline forecasts showing deal stages and revenue projections" width="2978" height="1906" decoding="async">
           </figure>
           <div class="work-detail-copy">
             <section aria-labelledby="estii-system">
-              <h2 id="estii-system">A shared model for commercial work</h2>
-              <p>I co-founded Estii and built its platform around a typed document graph and shared calculation engine. Scope, pricing, scheduling and forecasting are connected parts of the same model.</p>
-              <p>The system handles multi-currency and tiered pricing, margins and recurring services, with a financially correct feedback loop between estimation and scheduling.</p>
+              <h2 id="estii-system">One model from estimate to delivery</h2>
+              <p>I co-founded Estii and designed the shared calculation engine behind it. Take a recurring service. Its delivery schedule affects how often the work happens, which changes the cost, price and margin. We model those relationships together, so a change to scope or timing flows through to the commercial numbers and the forecast.</p>
             </section>
             <section aria-labelledby="estii-collaboration">
-              <h2 id="estii-collaboration">Local-first, real-time collaboration</h2>
-              <p>The platform uses Next.js, Replicache and Cloudflare Durable Objects, with data sharded by workspace and deal. A custom replication model handles cross-entity sync while a memoized calculation engine selectively invalidates affected calculations.</p>
+              <h2 id="estii-collaboration">Real-time collaboration on Durable Objects</h2>
+              <p>Our custom sync engine applies browser edits locally, so people can keep working offline. Each workspace and deal has its own Durable Object, which stores its state and coordinates writes. A WebSocket notification tells connected clients when to pull the changes since their last sync.</p>
+              <p>Agents can read and edit the model through MCP. The server validates and orders their edits the same way it does browser edits. WebSocket hibernation lets idle objects leave memory while clients stay connected, keeping idle compute costs low.</p>
             </section>
-            <section aria-labelledby="estii-foundations">
-              <h2 id="estii-foundations">Investing in the foundations</h2>
-              <ul>
-                <li>A heuristic scheduling engine explores and ranks valid project plans under business constraints.</li>
-                <li>An asynchronous forecasting pipeline aggregates distributed deal data within serverless memory limits.</li>
-                <li>Schema validation, migrations, backups and exports support day-to-day operation.</li>
-                <li>Unit, integration and E2E tests sit alongside an automated product documentation pipeline.</li>
-              </ul>
-              <p>A two-person team delivered a high-complexity, financially critical system by investing heavily in system primitives and automation.</p>
+            <section aria-labelledby="estii-forecasts">
+              <h2 id="estii-forecasts">Forecasting across the pipeline</h2>
+              <p>Each deal can sync independently. Workspace forecasts bring their revenue and capacity together across the pipeline. Deal edits trigger a refresh through Cloudflare Queues, and the workspace object tracks which deals changed. We rebuild those forecasts and reuse the others from Workers KV.</p>
+              <p>When someone opens a forecast, the API filters a small workspace index first, then loads the relevant deal forecasts in batches to stay within Workers’ memory limits. A separate queue runs integration automations, such as Salesforce updates, after an edit is saved.</p>
+            </section>
+            <section aria-labelledby="estii-scale">
+              <h2 id="estii-scale">Scaling with a small team</h2>
+              <p>Cloudflare gives our two-person team the compute, storage and deployment tooling to run the whole product. As customers add workspaces and deals, collaboration and background jobs can scale independently.</p>
+              <p>Infrastructure costs grow roughly in proportion to usage, with a low baseline when the system is idle.</p>
             </section>
           </div>
         </article>

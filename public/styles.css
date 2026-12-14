@@ -50,7 +50,11 @@ html {
   overflow-x: clip;
   scroll-snap-type: y mandatory;
   scroll-padding-block-start: var(--snap-header-height, calc(var(--header-padding) * 2 + 2.75rem + 1rem));
-  background: var(--paper-texture) repeat, var(--color-background);
+  /* Fade the grain to the canvas colour at the bottom of the document. */
+  background:
+    linear-gradient(transparent, var(--color-background)) bottom / 100% 3rem no-repeat,
+    var(--paper-texture) repeat,
+    var(--color-background);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-optical-sizing: auto;
@@ -88,18 +92,27 @@ a:hover { color: var(--color-accent); }
   initial-value: 0;
 }
 
+@property --header-sticky-progress {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .site-header { position: sticky; inset-block-start: 0; z-index: 5; padding-block: var(--header-padding); }
 .site-header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; }
 .site-header::before, .site-header::after {
   --header-scroll-progress: 0;
+  --header-sticky-progress: 0;
+  --header-top-radius: calc(var(--surface-radius) * (1 - var(--header-sticky-progress)));
   --header-outset: 0px;
   content: ""; position: absolute; inset-block: 0; inset-inline-start: 50%;
   inline-size: calc(100% + 2 * var(--header-outset)); transform: translateX(-50%); pointer-events: none;
-  border-radius: var(--surface-radius) var(--surface-radius) var(--header-outset) var(--header-outset);
+  border-radius: var(--header-top-radius) var(--header-top-radius) var(--header-outset) var(--header-outset);
 }
 .site-header::before {
   z-index: -1;
   background:
+    linear-gradient(var(--color-paper) 0.125rem, transparent) top / 100% 1rem no-repeat,
     linear-gradient(transparent, rgb(52 42 30 / calc(7% * var(--header-scroll-progress))))
       bottom / 100% 0.75rem no-repeat,
     var(--paper-texture) repeat,
@@ -108,7 +121,7 @@ a:hover { color: var(--color-accent); }
     0 2px 4px rgb(52 42 30 / calc(3% * var(--header-scroll-progress))),
     0 12px 24px -12px rgb(52 42 30 / calc(10% * var(--header-scroll-progress)));
 }
-.site-header::after { z-index: 1; opacity: var(--header-scroll-progress); }
+.site-header::after { z-index: 1; opacity: var(--header-scroll-progress); clip-path: inset(1px 0 0); }
 @supports (animation-timeline: scroll()) and (animation-range: 0px 1px) and (inline-size: 1cqi) {
   .site-header {
     /* Per-side overhang, capped at the viewport edge on smaller screens. */
@@ -126,8 +139,7 @@ a:hover { color: var(--color-accent); }
   to { --header-scroll-progress: 1; }
 }
 @keyframes header-corners {
-  from { border-top-left-radius: var(--surface-radius); border-top-right-radius: var(--surface-radius); }
-  to { border-top-left-radius: 0; border-top-right-radius: 0; }
+  to { --header-sticky-progress: 1; }
 }
 .identity { display: inline-flex; align-items: center; gap: 0.75rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 nav { display: flex; gap: clamp(0.75rem, 2vw, 1.5rem); }
@@ -141,6 +153,7 @@ nav a[aria-current] { color: var(--active-accent, var(--color-accent)); }
 .page-surface > main.intro { padding-block: var(--section-space); }
 .card-deck:focus-visible { outline-offset: -4px; }
 .scene-card {
+  --scene-card-height: max(12rem, calc(100svh - var(--snap-header-height, 8rem) * 2));
   --ribbon-size: clamp(6rem, min(48vw, calc((100svh - var(--snap-header-height, 8rem) * 2) * 0.4)), 11rem);
   --section-accent: #9b184b;
   --ribbon-start: #cf0e66;
@@ -154,8 +167,7 @@ nav a[aria-current] { color: var(--active-accent, var(--color-accent)); }
   align-items: center;
   gap: 1.5rem;
   min-inline-size: 0;
-  block-size: calc(100svh - var(--snap-header-height, 8rem) * 2);
-  min-block-size: 12rem;
+  block-size: var(--scene-card-height);
   inline-size: min(var(--content-width), calc(100% - var(--gutter) * 2));
   margin-inline: auto;
   padding-block: clamp(1rem, 2.5vw, 2.5rem);

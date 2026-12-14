@@ -7,6 +7,10 @@
     "generate:loop": "node scripts/generate-loop.mjs",
     "vendor": "node scripts/vendor-ogl.mjs",
     "test": "node --test",
+    "orumai:setup": "npm ci --cache \"${BUN_INSTALL_CACHE_DIR:-$HOME}/.npm\" --no-audit --no-fund",
+    "orumai:session": "node scripts/runner-session.mjs",
+    "orumai:verify": "bun --no-env-file run test && WRANGLER_LOG_PATH=.wrangler/logs WRANGLER_SEND_METRICS=false bun --no-env-file run check",
+    "orumai:deploy": "bun --no-env-file run deploy --env=''",
     "dev": "wrangler dev --ip 127.0.0.1 --port 8787 --live-reload",
     "check": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy"

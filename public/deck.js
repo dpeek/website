@@ -44,7 +44,7 @@ function scheduleUpdate() {
 function goTo(index, animate = true) {
   measure();
   const target = Math.max(0, Math.min(cards.length - 1, index));
-  // The last snap coincides with maximum scroll. Round outward so fractional
+  // The last snap can coincide with maximum scroll. Round outward so fractional
   // mobile layout pixels cannot leave it just short and snap to the prior card.
   const top = target === cards.length - 1 ? Math.ceil(offsets[target]) : offsets[target];
   window.scrollTo({ top, behavior: animate && !motion.matches ? 'smooth' : 'auto' });

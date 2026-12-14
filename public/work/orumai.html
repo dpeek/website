@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" class="work-detail-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Orumai brings my mail, calendar, documents and tasks together in a workspace I built and run entirely on Cloudflare.">
+    <title>Orumai, a workspace to call my own — David Peek</title>
+    <link rel="canonical" href="https://dpeek.com/work/orumai">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="David Peek">
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:title" content="Orumai, a workspace to call my own — David Peek">
+    <meta property="og:description" content="Orumai brings my mail, calendar, documents and tasks together in a workspace I built and run entirely on Cloudflare.">
+    <meta property="og:url" content="https://dpeek.com/work/orumai">
+    <meta property="og:image" content="https://dpeek.com/assets/social-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="David Peek, “I build the whole thing.” and the pink, red, and gold DP monogram.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dpeekdotcom">
+    <meta name="twitter:image:alt" content="David Peek, “I build the whole thing.” and the pink, red, and gold DP monogram.">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/work.css">
+    <script type="module" src="/site-chrome.js"></script>
+  </head>
+  <body>
+    <div class="page-surface">
+      <header class="site-header">
+        <div class="site-header-inner container">
+          <a class="identity" href="/" aria-label="David Peek — home">David Peek</a>
+          <nav aria-label="Main navigation">
+            <a href="/work" aria-current="page">Work</a>
+            <a href="/resume">Resume</a>
+          </nav>
+        </div>
+      </header>
+      <main id="main" class="work-detail">
+        <a class="work-back" href="/work#orumai">← All work</a>
+        <article>
+          <header>
+            <p class="eyebrow">Orumai</p>
+            <h1>A workspace to call my own.</h1>
+            <p class="lead">I built Orumai to have a say in how the tools I use every day work together. It’s where I read mail, manage my calendar, write in Markdown, keep files and track projects. I run the whole workspace in my own Cloudflare account.</p>
+            <div class="work-actions"><a href="https://orumai.app/"><span class="work-action-label">Visit Orumai</span> <span aria-hidden="true">↗</span></a></div>
+          </header>
+          <figure class="work-media">
+            <img src="/assets/work/orumai-mail.webp" alt="Orumai Mail shows a fictional print-planning invitation with an Add to Calendar action." width="1280" height="650" decoding="async">
+          </figure>
+          <div class="work-detail-copy">
+            <section aria-labelledby="orumai-workflow">
+              <h2 id="orumai-workflow">Change the tools I use every day</h2>
+              <p>I wanted to save a recurring meeting straight from my inbox. I used Orumai’s own task runner to ship that change, so adding the invitation to my calendar now keeps the series intact.</p>
+            </section>
+            <section aria-labelledby="orumai-agents">
+              <h2 id="orumai-agents">Let agents work in the same workspace</h2>
+              <p>Orumai connects to agents over MCP, with permissions for what each agent can read or change. With access to read mail and write tasks, an agent can turn an email into a task and link it back to the original message.</p>
+              <figure class="work-media">
+                <img src="/assets/work/orumai-tasks.webp" alt="Orumai Tasks shows priorities, statuses and assignees for a fictional field-guide project." width="1280" height="350" loading="lazy" decoding="async">
+                <figcaption>A project task list from Orumai’s public demo.</figcaption>
+              </figure>
+            </section>
+            <section aria-labelledby="orumai-cloudflare">
+              <h2 id="orumai-cloudflare">Run the whole workspace on Cloudflare</h2>
+              <p>Workers serve the app and API, D1 holds structured records, and R2 stores files and messages. Durable Objects push live updates for tasks, saved links and the file index. Cloudflare Email handles inbound routing and outbound delivery.</p>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+    <footer class="site-footer container">
+      <p>Made with ✨ by David Peek in Sydney</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/blog">Blog</a>
+        <a href="https://github.com/dpeek">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/dpeekdotcom">X <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/dpeekdotcom/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>

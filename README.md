@@ -83,6 +83,8 @@ The page sits on a warm paper surface above a slightly darker background. Its
 grain comes from a small, tiled SVG turbulence filter, with no raster texture or
 JavaScript. Adjust `--color-paper`, `--color-background`, and `.page-surface`'s
 `box-shadow` in the stylesheet; the SVG's `feFuncA` slope controls grain strength.
+The header's top edge and the bottom of the document fade to their solid colours
+so they meet Safari's background extensions without a grain seam.
 Both surfaces have a masked `1px` gradient rim: bright at the top right, shading
 gently toward the bottom left. `--surface-edge` controls that embossing effect,
 and `--surface-radius` sets the shared `4px` corners. The header's rim starts
@@ -150,6 +152,7 @@ The preview host sends `X-Robots-Tag: noindex` via `public/_headers`.
 
 Add ordinary HTML pages and assets inside `public/`; no routing abstraction is
 required. Cloudflare serves HTML pages with its standard asset routing.
+The StreamWolf demo uses `media-worker.js` to serve byte ranges for playback and seeking.
 
 Wrangler was chosen over Void/Vite for this first static version to keep tooling
 small. Cloudflare bindings can be added later by introducing a Worker entry point
@@ -160,11 +163,12 @@ and configuring its bindings in `wrangler.jsonc`. The HTML/CSS can stay as it is
 `/work` uses the home page’s native vertical snapping, sticky header, paper and
 revealed footer, with one card per project. It loads `deck.js` without the optional
 ribbon renderer or debugging controls. Work stays active in the header while
-moving between cards. Long card content remains internally scrollable.
+moving between cards. Taller cards grow to fit their copy and screenshots, so
+all project content scrolls with the page.
 
 Edit the ordinary HTML in `public/work.html` to add or reorder a project. Each
 section has `data-card`, a stable ID for fragment links, an accessible heading,
-copy, actions and an image. Update the visible counters when changing the list.
+a summary, a description, links and an image.
 Only add a story link when the corresponding detail page exists. Other projects
 can link straight to their website.
 

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" class="work-detail-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How StreamWolf shipped subscription automations as JSON and kept them working with a Cloudflare-hosted testing and repair pipeline.">
+    <title>On-device automation with StreamWolf — David Peek</title>
+    <link rel="canonical" href="https://dpeek.com/work/streamwolf">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="David Peek">
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:title" content="On-device automation with StreamWolf — David Peek">
+    <meta property="og:description" content="How StreamWolf shipped subscription automations as JSON and kept them working with a Cloudflare-hosted testing and repair pipeline.">
+    <meta property="og:url" content="https://dpeek.com/work/streamwolf">
+    <meta property="og:image" content="https://dpeek.com/assets/social-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="David Peek, “I build the whole thing.” and the pink, red, and gold DP monogram.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dpeekdotcom">
+    <meta name="twitter:image:alt" content="David Peek, “I build the whole thing.” and the pink, red, and gold DP monogram.">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/work.css">
+    <script type="module" src="/site-chrome.js"></script>
+  </head>
+  <body>
+    <div class="page-surface">
+      <header class="site-header">
+        <div class="site-header-inner container">
+          <a class="identity" href="/" aria-label="David Peek — home">David Peek</a>
+          <nav aria-label="Main navigation">
+            <a href="/work" aria-current="page">Work</a>
+            <a href="/resume">Resume</a>
+          </nav>
+        </div>
+      </header>
+      <main id="main" class="work-detail">
+        <a class="work-back" href="/work#streamwolf">← All work</a>
+        <article>
+          <header>
+            <p class="eyebrow">StreamWolf</p>
+            <h1>Subscription automation on the phone.</h1>
+            <p class="lead">StreamWolf helped people switch, cancel and restart streaming subscriptions. We built a browser automation engine that ran on the user’s device and handed them the browser when a step needed their help.</p>
+            <div class="work-actions"><a href="#netflix-demo"><span class="work-action-label">Watch the Netflix demo</span> <span aria-hidden="true">↓</span></a></div>
+          </header>
+          <figure class="work-media">
+            <img src="/assets/work/streamwolf.png" alt="StreamWolf subscription management and discovery screens on mobile" width="2276" height="1310" decoding="async">
+          </figure>
+          <div class="work-detail-copy">
+            <section aria-labelledby="streamwolf-engine">
+              <h2 id="streamwolf-engine">Ship automations as JSON</h2>
+              <p>We built an engine that interpreted JSON configurations and ran them in a hidden WebView on the phone. Developers could ship a new provider flow or repair an existing one without waiting for an app release. The live session stayed on the user’s device.</p>
+            </section>
+            <section aria-labelledby="streamwolf-handoff">
+              <h2 id="streamwolf-handoff">Give the user the browser when they need it</h2>
+              <p>When a provider asked for sign-in, needed a decision or showed a page the automation couldn’t handle, StreamWolf brought the same WebView onscreen. The user could take over at the step where the automation stopped.</p>
+            </section>
+            <section id="netflix-demo" class="work-demo" aria-labelledby="netflix-demo-title">
+              <h2 id="netflix-demo-title">Netflix demo</h2>
+              <p>StreamWolf reverses a scheduled plan change, cancels the subscription and restarts it. Tapping Show Browser during the restart reveals the live Netflix account page.</p>
+              <video width="720" height="1560" controls playsinline preload="none" poster="/assets/work/streamwolf-netflix-poster.jpg" aria-labelledby="netflix-demo-title">
+                <source src="/assets/work/streamwolf-netflix.mp4" type="video/mp4">
+                <a href="/assets/work/streamwolf-netflix.mp4">Download the Netflix demo</a>
+              </video>
+            </section>
+            <section aria-labelledby="streamwolf-testing">
+              <h2 id="streamwolf-testing">Turn interventions into repairs</h2>
+              <p>The same subscription action could take a different path depending on the provider, the region or how the subscription was set up. We built a pipeline that exercised those combinations automatically.</p>
+              <p>User interventions fed back into the pipeline. It used them to identify where flows broke, repair the JSON configurations and test the changes across the matrix before shipping them to devices.</p>
+            </section>
+            <section aria-labelledby="streamwolf-cloudflare">
+              <h2 id="streamwolf-cloudflare">Cloudflare for delivery and maintenance</h2>
+              <p>Cloudflare hosted the infrastructure that delivered configurations and ran the testing and repair pipeline. That gave us a central way to keep provider flows current while each user’s automation ran on their phone.</p>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+    <footer class="site-footer container">
+      <p>Made with ✨ by David Peek in Sydney</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/blog">Blog</a>
+        <a href="https://github.com/dpeek">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/dpeekdotcom">X <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/dpeekdotcom/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>
