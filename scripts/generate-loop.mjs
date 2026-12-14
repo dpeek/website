@@ -1,4 +1,4 @@
-// Edit these defaults or pass CLI flags, then run `npm run generate:loop`.
+// Edit these defaults or pass CLI flags, then run `bun run generate:loop`.
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -170,7 +170,7 @@ if (
   );
   if (args.includes("--help")) {
     console.log(
-      "npm run generate:loop -- [--width 480] [--height 480] [--radius 75] [--stroke 56] [--scale 1] [--rotation 0] [--front 90] [--back -25] [--output path.svg]",
+      "bun run generate:loop [--width 480] [--height 480] [--radius 75] [--stroke 56] [--scale 1] [--rotation 0] [--front 90] [--back -25] [--output path.svg]",
     );
   } else {
     for (let i = 0; i < args.length; i += 2) {

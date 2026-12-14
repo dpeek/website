@@ -1,85 +1,45 @@
-import { spawn } from "node:child_process";
-import { once } from "node:events";
 import { join } from "node:path";
+import { createLogger, createServer } from "vite";
 
 const directory = process.env.ORUMAI_SESSION_DIR;
 if (!directory) throw new Error("Start the website session with oru runner.");
 
 const host = "127.0.0.1";
-const server = spawn(
-  "wrangler",
-  [
-    "dev",
-    "--env=",
-    "--local",
-    "--live-reload",
-    "--ip",
-    host,
-    "--port",
-    "0",
-    "--inspector-ip",
-    host,
-    "--inspector-port",
-    "0",
-    "--persist-to",
-    join(directory, "state"),
-  ],
-  {
-    env: {
-      ...process.env,
-      WRANGLER_LOG_PATH: join(directory, "logs"),
-      WRANGLER_REGISTRY_PATH: join(directory, "registry"),
-      WRANGLER_SEND_METRICS: "false",
-    },
-    // Wrangler announces the assigned port over IPC. Its CLI output belongs in session.log.
-    stdio: ["ignore", 2, 2, "ipc"],
-  },
-);
+const logger = createLogger();
+// Only the readiness message goes to the runner's stdout.
+const server = await createServer({
+  cacheDir: join(directory, "vite"),
+  server: { host, port: 0, strictPort: true },
+  customLogger: { ...logger, info: (message) => console.error(message) },
+});
 
-let stopping = false;
-function stop() {
-  stopping = true;
-  server.kill("SIGTERM");
-}
+const closed = Promise.withResolvers();
+const stop = () => closed.resolve();
 process.once("SIGINT", stop);
 process.once("SIGTERM", stop);
 process.stdin.once("end", stop);
 process.stdin.once("error", stop);
 process.stdin.resume();
 
-server.once("message", async (message) => {
-  try {
-    const { event, ip, port } = JSON.parse(message);
-    if (
-      event !== "DEV_SERVER_READY" ||
-      ip !== host ||
-      !Number.isInteger(port) ||
-      port <= 0
-    )
-      throw new Error("Wrangler did not report a local development server.");
-    const url = `http://${host}:${port}`;
-    const response = await fetch(url);
-    await response.body?.cancel();
-    if (!response.ok)
-      throw new Error(`The homepage returned HTTP ${response.status}.`);
-    if (!stopping)
-      console.log(
-        JSON.stringify({
-          type: "ready",
-          version: 1,
-          env: { ORUMAI_SESSION_URL: url },
-          browser: { engine: "headless-shell", url, readySelector: "main h1" },
-        }),
-      );
-  } catch (error) {
-    if (stopping) return;
-    console.error(error);
-    process.exitCode = 1;
-    stop();
-  }
-});
-
-const [code, signal] = await once(server, "exit");
-process.stdin.pause();
-if (!stopping)
-  throw new Error(`Wrangler exited during the session (${signal ?? code}).`);
+try {
+  await server.listen();
+  const address = server.httpServer?.address();
+  if (!address || typeof address === "string")
+    throw new Error("Vite did not start a local development server.");
+  const url = "http://" + host + ":" + address.port;
+  const response = await fetch(url);
+  await response.body?.cancel();
+  if (!response.ok)
+    throw new Error("The homepage returned HTTP " + response.status);
+  console.log(
+    JSON.stringify({
+      type: "ready",
+      version: 1,
+      env: { ORUMAI_SESSION_URL: url },
+      browser: { engine: "headless-shell", url, readySelector: "main h1" },
+    }),
+  );
+  await closed.promise;
+} finally {
+  await server.close();
+}

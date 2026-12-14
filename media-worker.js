@@ -1,4 +1,8 @@
 export default {
+  /**
+   * @param {Request} request
+   * @param {{ASSETS: {fetch(request: Request): Promise<Response>}}} env
+   */
   async fetch(request, env) {
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 200) return asset;

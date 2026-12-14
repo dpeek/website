@@ -1,5 +1,5 @@
 // Copy only the OGL module graph used by the ribbon. Committed browser assets
-// keep development and deployment buildless; rerun after updating OGL.
+// keep the browser independent of a CDN. Rerun after updating OGL.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";

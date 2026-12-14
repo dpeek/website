@@ -1,28 +1,35 @@
 # dpeek.com
 
-A personal website made with HTML and CSS, hosted on Cloudflare Workers Static Assets.
-The document and layout stay plain HTML/CSS. An optional JavaScript module renders
-the scroll-driven ribbon using OGL, the only browser library. Wrangler is the only
-direct development dependency; the site still has no build step.
+The website is plain HTML, CSS and JavaScript under `public/`. The optional
+scroll-driven ribbon uses OGL. Void builds the site with Vite and deploys
+directly to the `dpeek-site` Cloudflare Worker.
 
 ## Local development
 
-Use Node.js 22.12 or newer (a current LTS release is recommended).
+Use Bun 1.4.4 or later and Node.js 24.22+ on the 24.x line or 26.12+.
 
 ```sh
-npm ci
-npm run dev
+bun run orumai:setup
+bun run dev
 ```
 
-Open <http://127.0.0.1:8787>. Wrangler serves `public/` with live reload and
-Cloudflare’s asset routing. Stop it with Ctrl-C.
+Open <http://127.0.0.1:8787> or the URL printed by Vite. Stop it with Ctrl-C.
 
 ```sh
-npm run check
+bun run oru commands --json
+bun run oru verify
+bun run preview
 ```
 
-This validates deployment configuration with a Wrangler dry run; it does not deploy
-or constitute a browser/accessibility test.
+Verification checks formatting, types for the configuration and server code,
+lint and the Node test suite. It then builds the app and starts a temporary
+local Worker to check public files, clean URLs, redirects, the 404 page and
+video seeking. The last command above serves the build locally for inspection.
+
+Use `bun run oru format` for maintained JavaScript, TypeScript and project
+configuration. The authored HTML, CSS and artwork and the vendored OGL source
+are outside the formatter's scope. Use `bun run oru browser guide` to test
+the site in a local or runner-managed browser.
 
 ## Files and layout
 
@@ -59,7 +66,7 @@ or constitute a browser/accessibility test.
 - `public/ribbon/ribbon.js` — optional OGL renderer, shaders, and scroll integration.
 - `public/vendor/ogl/` — the pinned OGL source modules required by the renderer.
 - `public/404.html` — real not-found page, rather than a client-side router fallback.
-- `wrangler.jsonc` — static directory and Cloudflare configuration.
+- `void.config.ts` — static directory and Cloudflare configuration.
 
 The content shell is centered and capped at `64rem`. Paragraphs use a shorter
 `62ch` reading measure. Content gutters scale smoothly from `1.25rem` to `3rem`,
@@ -126,37 +133,42 @@ the top of `public/styles.css` to switch families; there is no font package to i
 
 ## Deployment
 
-Deploy the current working copy to <https://preview.dpeek.com> with the
-`preview` environment. It uses a dedicated Worker named `dpeek-preview`.
+[Void deploys directly to Cloudflare](https://void.cloud/integrations/cloudflare)
+using the account and custom domain in [void.config.ts](void.config.ts).
+Check the signed-in account before publishing. Run `bun run void cloudflare login`
+if needed.
 
 ```sh
-npm run deploy -- --env preview
+bun run void cloudflare status
+bun run oru verify
+bun run deploy
 ```
 
-Deploy the production site at <https://dpeek.com> to the `dpeek-site` Worker
-using the top-level Wrangler configuration.
+`bun run deploy` publishes to [dpeek.com](https://dpeek.com). The runner uses
+`orumai:verify` and `orumai:deploy` for the same steps. Production uses
+`void deploy --platform cloudflare`. The private platform commands are
+disabled in [oru.config.ts](oru.config.ts). Keep `.void/` and local
+credentials out of Git. Commit `bun.lock` and any changes to `void.lock.json`.
 
-```sh
-npx wrangler login
-npm run deploy -- --env=""
-```
+For a local preview, use `bun run build` followed by `bun run preview`.
+There is no separate preview Worker. The more specific `/pigment*` route
+belongs to Pigment. Check `/pigment/` after publishing and leave that
+route in its own repository.
 
-With Workers Builds, install dependencies with `npm ci`, leave the build command
-empty, and use `npm run deploy -- --env=""` as the deploy command.
+Void routes site requests through the Worker before serving static files.
+This includes requests for ordinary pages and assets. The previous deployment
+only ran the Worker first for the StreamWolf video. Check Worker usage in
+Cloudflare when comparing the two deployments.
 
-Canonical URLs, share image URLs, and `sitemap.xml` use `https://dpeek.com`.
-The preview host sends `X-Robots-Tag: noindex` via `public/_headers`.
-`public/_redirects` maps `/projects`, `/about`, and `/contact` to their replacements.
+Canonical URLs, share images and `sitemap.xml` use `https://dpeek.com`.
+`public/_redirects` maps `/projects`, `/about` and `/contact` to their replacements.
 
 ## Growing the site
 
-Add ordinary HTML pages and assets inside `public/`; no routing abstraction is
-required. Cloudflare serves HTML pages with its standard asset routing.
-The StreamWolf demo uses `media-worker.js` to serve byte ranges for playback and seeking.
-
-Wrangler was chosen over Void/Vite for this first static version to keep tooling
-small. Cloudflare bindings can be added later by introducing a Worker entry point
-and configuring its bindings in `wrangler.jsonc`. The HTML/CSS can stay as it is.
+Add HTML and assets inside `public/`. Vite copies these files without
+rewriting their contents. Void serves clean page URLs and the custom
+`404.html`. The [StreamWolf route](routes/assets/work/streamwolf-netflix.mp4.ts)
+uses `media-worker.js` to serve byte ranges for playback and seeking.
 
 ## Work pages
 
@@ -268,11 +280,11 @@ monogram profile. Distinct palettes compile into the shader once, and connection
 blend adjacent end colours without extra colour buffers, textures or render passes.
 
 The earlier bulb and loop-frame sources are retained as experiments. Regenerate
-the latter with `npm run generate:loop`; `scripts/generate-loop.mjs` exposes width,
+the latter with `bun run generate:loop`; `scripts/generate-loop.mjs` exposes width,
 height, radius, stroke, scale, rotation and front/back depth flags. For example:
 
 ```sh
-npm run generate:loop -- --width 480 --height 400 --radius 75 --stroke 56 --scale 0.9 --rotation 20
+bun run generate:loop --width 480 --height 400 --radius 75 --stroke 56 --scale 0.9 --rotation 20
 ```
 
 Without JavaScript or WebGL, after context loss, or with reduced motion, the
@@ -281,17 +293,17 @@ handled while the page is open. The renderer tries WebGL 2, then WebGL 1.
 
 OGL `1.0.11` is pinned in `package.json`. Its 19 required source modules are
 committed under `public/vendor/ogl/` with the Unlicense, so the browser makes no
-CDN requests and deployment needs no bundler. After updating OGL, regenerate and
+CDN requests for OGL. After updating OGL, regenerate and
 commit these files with:
 
 ```sh
-npm run vendor
+bun run vendor
 ```
 
 Geometry and browser-boundary fallback checks use Node's built-in test runner:
 
 ```sh
-npm test
+bun run test
 ```
 
 These check curve continuity, crossing depth, valid mesh data, normals, flat end

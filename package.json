@@ -3,23 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "generate:loop": "node scripts/generate-loop.mjs",
     "vendor": "node scripts/vendor-ogl.mjs",
     "test": "node --test",
-    "orumai:setup": "npm ci --cache \"${BUN_INSTALL_CACHE_DIR:-$HOME}/.npm\" --no-audit --no-fund",
+    "orumai:setup": "bun --no-env-file install --frozen-lockfile",
     "orumai:session": "node scripts/runner-session.mjs",
-    "orumai:verify": "bun --no-env-file run test && WRANGLER_LOG_PATH=.wrangler/logs WRANGLER_SEND_METRICS=false bun --no-env-file run check",
-    "orumai:deploy": "bun --no-env-file run deploy --env=''",
-    "dev": "wrangler dev --ip 127.0.0.1 --port 8787 --live-reload",
-    "check": "wrangler deploy --dry-run",
-    "deploy": "wrangler deploy"
+    "orumai:verify": "oru verify",
+    "orumai:deploy": "bun run deploy",
+    "dev": "vite --host 127.0.0.1 --port 8787",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "bun check --no-script",
+    "build": "vite build",
+    "deploy": "void deploy --platform cloudflare",
+    "check:site": "node scripts/check-site.mjs"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "bun": ">=1.4.4",
+    "node": "^24.22.0 || >=26.12.0"
   },
   "devDependencies": {
-    "wrangler": "4.159.0"
+    "@orumai/devtools": "0.4.0",
+    "vite": "8.4.2",
+    "void": "1.14.0"
   },
   "dependencies": {
     "ogl": "1.0.11"

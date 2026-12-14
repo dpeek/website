@@ -1,0 +1,5 @@
+{
+  "extends": "@orumai/devtools/base.json",
+  "compilerOptions": { "allowJs": true, "checkJs": true },
+  "include": ["*.config.ts", "routes", "media-worker.js"]
+}

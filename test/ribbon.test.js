@@ -156,12 +156,12 @@ test("rounded ends have flat front and back faces instead of domed tips", () => 
     for (const end of [0, 1]) {
       let flatArea = 0;
       for (let i = 0; i < ribbon.index.length; i += 3) {
-        const vertices = [...ribbon.index.slice(i, i + 3)];
+        const vertices = Array.from(ribbon.index.subarray(i, i + 3));
         if (!vertices.every((vertex) => ribbon.uv[vertex * 2] === end))
           continue;
-        const points = vertices.map((vertex) => [
-          ...ribbon.position.slice(vertex * 3, vertex * 3 + 3),
-        ]);
+        const points = vertices.map((vertex) =>
+          Array.from(ribbon.position.subarray(vertex * 3, vertex * 3 + 3)),
+        );
         if (!points.every((point) => Math.abs(point[2] - plane) < 1e-7))
           continue;
         const [a, b, c] = points;
